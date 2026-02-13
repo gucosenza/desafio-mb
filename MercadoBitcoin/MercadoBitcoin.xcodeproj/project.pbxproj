@@ -1,0 +1,697 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		396BD5482F3E5CD500896CD7 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5472F3E5CD500896CD7 /* AppDelegate.swift */; };
+		396BD54A2F3E5CD500896CD7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5492F3E5CD500896CD7 /* SceneDelegate.swift */; };
+		396BD5512F3E5CD600896CD7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 396BD5502F3E5CD600896CD7 /* Assets.xcassets */; };
+		396BD5542F3E5CD600896CD7 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 396BD5522F3E5CD600896CD7 /* LaunchScreen.storyboard */; };
+		396BD55F2F3E5CD600896CD7 /* MercadoBitcoinTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD55E2F3E5CD600896CD7 /* MercadoBitcoinTests.swift */; };
+		396BD5692F3E5CD600896CD7 /* MercadoBitcoinUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5682F3E5CD600896CD7 /* MercadoBitcoinUITests.swift */; };
+		396BD56B2F3E5CD600896CD7 /* MercadoBitcoinUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD56A2F3E5CD600896CD7 /* MercadoBitcoinUITestsLaunchTests.swift */; };
+		396BD5782F3E879E00896CD7 /* Network.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5772F3E879E00896CD7 /* Network.swift */; };
+		396BD57B2F3E87F900896CD7 /* CodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD57A2F3E87F900896CD7 /* CodeView.swift */; };
+		396BD5822F3ED42600896CD7 /* HomeRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5812F3ED42600896CD7 /* HomeRouter.swift */; };
+		396BD5842F3ED43C00896CD7 /* HomeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5832F3ED43C00896CD7 /* HomeService.swift */; };
+		396BD5872F3F9DBF00896CD7 /* ExchangeDetailResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5862F3F9DBF00896CD7 /* ExchangeDetailResponse.swift */; };
+		396BD5892F3F9DE100896CD7 /* ExchangeListResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5882F3F9DE100896CD7 /* ExchangeListResponse.swift */; };
+		396BD58B2F3F9DF800896CD7 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD58A2F3F9DF800896CD7 /* Status.swift */; };
+		396BD58E2F3F9E5C00896CD7 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD58D2F3F9E5C00896CD7 /* HomeViewController.swift */; };
+		396BD5902F3F9ED700896CD7 /* ExchangeTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD58F2F3F9ED700896CD7 /* ExchangeTableViewCell.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		396BD55B2F3E5CD600896CD7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 396BD53C2F3E5CD500896CD7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 396BD5432F3E5CD500896CD7;
+			remoteInfo = MercadoBitcoin;
+		};
+		396BD5652F3E5CD600896CD7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 396BD53C2F3E5CD500896CD7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 396BD5432F3E5CD500896CD7;
+			remoteInfo = MercadoBitcoin;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		396BD5442F3E5CD500896CD7 /* MercadoBitcoin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MercadoBitcoin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		396BD5472F3E5CD500896CD7 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		396BD5492F3E5CD500896CD7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		396BD5502F3E5CD600896CD7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		396BD5532F3E5CD600896CD7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		396BD5552F3E5CD600896CD7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		396BD55A2F3E5CD600896CD7 /* MercadoBitcoinTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MercadoBitcoinTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		396BD55E2F3E5CD600896CD7 /* MercadoBitcoinTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercadoBitcoinTests.swift; sourceTree = "<group>"; };
+		396BD5642F3E5CD600896CD7 /* MercadoBitcoinUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MercadoBitcoinUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		396BD5682F3E5CD600896CD7 /* MercadoBitcoinUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercadoBitcoinUITests.swift; sourceTree = "<group>"; };
+		396BD56A2F3E5CD600896CD7 /* MercadoBitcoinUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercadoBitcoinUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		396BD5772F3E879E00896CD7 /* Network.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network.swift; sourceTree = "<group>"; };
+		396BD57A2F3E87F900896CD7 /* CodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeView.swift; sourceTree = "<group>"; };
+		396BD5812F3ED42600896CD7 /* HomeRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRouter.swift; sourceTree = "<group>"; };
+		396BD5832F3ED43C00896CD7 /* HomeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeService.swift; sourceTree = "<group>"; };
+		396BD5862F3F9DBF00896CD7 /* ExchangeDetailResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeDetailResponse.swift; sourceTree = "<group>"; };
+		396BD5882F3F9DE100896CD7 /* ExchangeListResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeListResponse.swift; sourceTree = "<group>"; };
+		396BD58A2F3F9DF800896CD7 /* Status.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
+		396BD58D2F3F9E5C00896CD7 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
+		396BD58F2F3F9ED700896CD7 /* ExchangeTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeTableViewCell.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		396BD5412F3E5CD500896CD7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		396BD5572F3E5CD600896CD7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		396BD5612F3E5CD600896CD7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		396BD53B2F3E5CD500896CD7 = {
+			isa = PBXGroup;
+			children = (
+				396BD5462F3E5CD500896CD7 /* MercadoBitcoin */,
+				396BD55D2F3E5CD600896CD7 /* MercadoBitcoinTests */,
+				396BD5672F3E5CD600896CD7 /* MercadoBitcoinUITests */,
+				396BD5452F3E5CD500896CD7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		396BD5452F3E5CD500896CD7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				396BD5442F3E5CD500896CD7 /* MercadoBitcoin.app */,
+				396BD55A2F3E5CD600896CD7 /* MercadoBitcoinTests.xctest */,
+				396BD5642F3E5CD600896CD7 /* MercadoBitcoinUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		396BD5462F3E5CD500896CD7 /* MercadoBitcoin */ = {
+			isa = PBXGroup;
+			children = (
+				396BD58C2F3F9E3800896CD7 /* Home */,
+				396BD5852F3F9DAA00896CD7 /* Model */,
+				396BD5802F3ED41500896CD7 /* Services */,
+				396BD57F2F3E89A200896CD7 /* Resource */,
+				396BD57E2F3E898200896CD7 /* Supporting Files */,
+				396BD57D2F3E896200896CD7 /* Detail */,
+				396BD5792F3E87BD00896CD7 /* Utils */,
+				396BD5552F3E5CD600896CD7 /* Info.plist */,
+			);
+			path = MercadoBitcoin;
+			sourceTree = "<group>";
+		};
+		396BD55D2F3E5CD600896CD7 /* MercadoBitcoinTests */ = {
+			isa = PBXGroup;
+			children = (
+				396BD55E2F3E5CD600896CD7 /* MercadoBitcoinTests.swift */,
+			);
+			path = MercadoBitcoinTests;
+			sourceTree = "<group>";
+		};
+		396BD5672F3E5CD600896CD7 /* MercadoBitcoinUITests */ = {
+			isa = PBXGroup;
+			children = (
+				396BD5682F3E5CD600896CD7 /* MercadoBitcoinUITests.swift */,
+				396BD56A2F3E5CD600896CD7 /* MercadoBitcoinUITestsLaunchTests.swift */,
+			);
+			path = MercadoBitcoinUITests;
+			sourceTree = "<group>";
+		};
+		396BD5792F3E87BD00896CD7 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				396BD5772F3E879E00896CD7 /* Network.swift */,
+				396BD57A2F3E87F900896CD7 /* CodeView.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		396BD57D2F3E896200896CD7 /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
+		396BD57E2F3E898200896CD7 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				396BD5472F3E5CD500896CD7 /* AppDelegate.swift */,
+				396BD5492F3E5CD500896CD7 /* SceneDelegate.swift */,
+				396BD5522F3E5CD600896CD7 /* LaunchScreen.storyboard */,
+			);
+			path = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		396BD57F2F3E89A200896CD7 /* Resource */ = {
+			isa = PBXGroup;
+			children = (
+				396BD5502F3E5CD600896CD7 /* Assets.xcassets */,
+			);
+			path = Resource;
+			sourceTree = "<group>";
+		};
+		396BD5802F3ED41500896CD7 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				396BD5812F3ED42600896CD7 /* HomeRouter.swift */,
+				396BD5832F3ED43C00896CD7 /* HomeService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		396BD5852F3F9DAA00896CD7 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				396BD5862F3F9DBF00896CD7 /* ExchangeDetailResponse.swift */,
+				396BD5882F3F9DE100896CD7 /* ExchangeListResponse.swift */,
+				396BD58A2F3F9DF800896CD7 /* Status.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		396BD58C2F3F9E3800896CD7 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				396BD58D2F3F9E5C00896CD7 /* HomeViewController.swift */,
+				396BD58F2F3F9ED700896CD7 /* ExchangeTableViewCell.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		396BD5432F3E5CD500896CD7 /* MercadoBitcoin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 396BD56E2F3E5CD600896CD7 /* Build configuration list for PBXNativeTarget "MercadoBitcoin" */;
+			buildPhases = (
+				396BD5402F3E5CD500896CD7 /* Sources */,
+				396BD5412F3E5CD500896CD7 /* Frameworks */,
+				396BD5422F3E5CD500896CD7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MercadoBitcoin;
+			productName = MercadoBitcoin;
+			productReference = 396BD5442F3E5CD500896CD7 /* MercadoBitcoin.app */;
+			productType = "com.apple.product-type.application";
+		};
+		396BD5592F3E5CD600896CD7 /* MercadoBitcoinTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 396BD5712F3E5CD600896CD7 /* Build configuration list for PBXNativeTarget "MercadoBitcoinTests" */;
+			buildPhases = (
+				396BD5562F3E5CD600896CD7 /* Sources */,
+				396BD5572F3E5CD600896CD7 /* Frameworks */,
+				396BD5582F3E5CD600896CD7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				396BD55C2F3E5CD600896CD7 /* PBXTargetDependency */,
+			);
+			name = MercadoBitcoinTests;
+			productName = MercadoBitcoinTests;
+			productReference = 396BD55A2F3E5CD600896CD7 /* MercadoBitcoinTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		396BD5632F3E5CD600896CD7 /* MercadoBitcoinUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 396BD5742F3E5CD600896CD7 /* Build configuration list for PBXNativeTarget "MercadoBitcoinUITests" */;
+			buildPhases = (
+				396BD5602F3E5CD600896CD7 /* Sources */,
+				396BD5612F3E5CD600896CD7 /* Frameworks */,
+				396BD5622F3E5CD600896CD7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				396BD5662F3E5CD600896CD7 /* PBXTargetDependency */,
+			);
+			name = MercadoBitcoinUITests;
+			productName = MercadoBitcoinUITests;
+			productReference = 396BD5642F3E5CD600896CD7 /* MercadoBitcoinUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		396BD53C2F3E5CD500896CD7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1430;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					396BD5432F3E5CD500896CD7 = {
+						CreatedOnToolsVersion = 14.3.1;
+					};
+					396BD5592F3E5CD600896CD7 = {
+						CreatedOnToolsVersion = 14.3.1;
+						TestTargetID = 396BD5432F3E5CD500896CD7;
+					};
+					396BD5632F3E5CD600896CD7 = {
+						CreatedOnToolsVersion = 14.3.1;
+						TestTargetID = 396BD5432F3E5CD500896CD7;
+					};
+				};
+			};
+			buildConfigurationList = 396BD53F2F3E5CD500896CD7 /* Build configuration list for PBXProject "MercadoBitcoin" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 396BD53B2F3E5CD500896CD7;
+			productRefGroup = 396BD5452F3E5CD500896CD7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				396BD5432F3E5CD500896CD7 /* MercadoBitcoin */,
+				396BD5592F3E5CD600896CD7 /* MercadoBitcoinTests */,
+				396BD5632F3E5CD600896CD7 /* MercadoBitcoinUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		396BD5422F3E5CD500896CD7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				396BD5542F3E5CD600896CD7 /* LaunchScreen.storyboard in Resources */,
+				396BD5512F3E5CD600896CD7 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		396BD5582F3E5CD600896CD7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		396BD5622F3E5CD600896CD7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		396BD5402F3E5CD500896CD7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				396BD5902F3F9ED700896CD7 /* ExchangeTableViewCell.swift in Sources */,
+				396BD5842F3ED43C00896CD7 /* HomeService.swift in Sources */,
+				396BD58B2F3F9DF800896CD7 /* Status.swift in Sources */,
+				396BD5822F3ED42600896CD7 /* HomeRouter.swift in Sources */,
+				396BD5482F3E5CD500896CD7 /* AppDelegate.swift in Sources */,
+				396BD58E2F3F9E5C00896CD7 /* HomeViewController.swift in Sources */,
+				396BD5872F3F9DBF00896CD7 /* ExchangeDetailResponse.swift in Sources */,
+				396BD5892F3F9DE100896CD7 /* ExchangeListResponse.swift in Sources */,
+				396BD5782F3E879E00896CD7 /* Network.swift in Sources */,
+				396BD57B2F3E87F900896CD7 /* CodeView.swift in Sources */,
+				396BD54A2F3E5CD500896CD7 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		396BD5562F3E5CD600896CD7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				396BD55F2F3E5CD600896CD7 /* MercadoBitcoinTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		396BD5602F3E5CD600896CD7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				396BD5692F3E5CD600896CD7 /* MercadoBitcoinUITests.swift in Sources */,
+				396BD56B2F3E5CD600896CD7 /* MercadoBitcoinUITestsLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		396BD55C2F3E5CD600896CD7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 396BD5432F3E5CD500896CD7 /* MercadoBitcoin */;
+			targetProxy = 396BD55B2F3E5CD600896CD7 /* PBXContainerItemProxy */;
+		};
+		396BD5662F3E5CD600896CD7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 396BD5432F3E5CD500896CD7 /* MercadoBitcoin */;
+			targetProxy = 396BD5652F3E5CD600896CD7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		396BD5522F3E5CD600896CD7 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				396BD5532F3E5CD600896CD7 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		396BD56C2F3E5CD600896CD7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		396BD56D2F3E5CD600896CD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		396BD56F2F3E5CD600896CD7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7NABPBV934;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MercadoBitcoin/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mercado Bitcoin";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen.storyboard;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gucosenza.MercadoBitcoin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		396BD5702F3E5CD600896CD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7NABPBV934;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MercadoBitcoin/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mercado Bitcoin";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen.storyboard;
+				INFOPLIST_KEY_UIMainStoryboardFile = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gucosenza.MercadoBitcoin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		396BD5722F3E5CD600896CD7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7NABPBV934;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gucosenza.MercadoBitcoinTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MercadoBitcoin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MercadoBitcoin";
+			};
+			name = Debug;
+		};
+		396BD5732F3E5CD600896CD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7NABPBV934;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gucosenza.MercadoBitcoinTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MercadoBitcoin.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MercadoBitcoin";
+			};
+			name = Release;
+		};
+		396BD5752F3E5CD600896CD7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7NABPBV934;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gucosenza.MercadoBitcoinUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MercadoBitcoin;
+			};
+			name = Debug;
+		};
+		396BD5762F3E5CD600896CD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7NABPBV934;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gucosenza.MercadoBitcoinUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MercadoBitcoin;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		396BD53F2F3E5CD500896CD7 /* Build configuration list for PBXProject "MercadoBitcoin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				396BD56C2F3E5CD600896CD7 /* Debug */,
+				396BD56D2F3E5CD600896CD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		396BD56E2F3E5CD600896CD7 /* Build configuration list for PBXNativeTarget "MercadoBitcoin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				396BD56F2F3E5CD600896CD7 /* Debug */,
+				396BD5702F3E5CD600896CD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		396BD5712F3E5CD600896CD7 /* Build configuration list for PBXNativeTarget "MercadoBitcoinTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				396BD5722F3E5CD600896CD7 /* Debug */,
+				396BD5732F3E5CD600896CD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		396BD5742F3E5CD600896CD7 /* Build configuration list for PBXNativeTarget "MercadoBitcoinUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				396BD5752F3E5CD600896CD7 /* Debug */,
+				396BD5762F3E5CD600896CD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 396BD53C2F3E5CD500896CD7 /* Project object */;
+}
