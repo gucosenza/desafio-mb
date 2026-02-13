@@ -23,6 +23,16 @@
 		396BD58B2F3F9DF800896CD7 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD58A2F3F9DF800896CD7 /* Status.swift */; };
 		396BD58E2F3F9E5C00896CD7 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD58D2F3F9E5C00896CD7 /* HomeViewController.swift */; };
 		396BD5902F3F9ED700896CD7 /* ExchangeTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD58F2F3F9ED700896CD7 /* ExchangeTableViewCell.swift */; };
+		396BD5922F3FA59B00896CD7 /* ExchangeAssetsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5912F3FA59B00896CD7 /* ExchangeAssetsResponse.swift */; };
+		396BD5942F3FA6ED00896CD7 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5932F3FA6ED00896CD7 /* HomeViewModel.swift */; };
+		396BD5962F3FA71700896CD7 /* ExchangeDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5952F3FA71700896CD7 /* ExchangeDetailViewModel.swift */; };
+		396BD5982F3FA79700896CD7 /* AssetTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5972F3FA79700896CD7 /* AssetTableViewCell.swift */; };
+		396BD59A2F3FA7B700896CD7 /* ExchangeDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5992F3FA7B700896CD7 /* ExchangeDetailViewController.swift */; };
+		396BD59F2F3FA81200896CD7 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD59C2F3FA81200896CD7 /* AppCoordinator.swift */; };
+		396BD5A02F3FA81200896CD7 /* HomeCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD59D2F3FA81200896CD7 /* HomeCoordinator.swift */; };
+		396BD5A12F3FA81200896CD7 /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD59E2F3FA81200896CD7 /* Coordinator.swift */; };
+		396BD5A32F3FCB0400896CD7 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 396BD5A22F3FCB0400896CD7 /* Localizable.strings */; };
+		396BD5A62F3FCC8F00896CD7 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5A52F3FCC8F00896CD7 /* Strings.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,6 +73,16 @@
 		396BD58A2F3F9DF800896CD7 /* Status.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
 		396BD58D2F3F9E5C00896CD7 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
 		396BD58F2F3F9ED700896CD7 /* ExchangeTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeTableViewCell.swift; sourceTree = "<group>"; };
+		396BD5912F3FA59B00896CD7 /* ExchangeAssetsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeAssetsResponse.swift; sourceTree = "<group>"; };
+		396BD5932F3FA6ED00896CD7 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		396BD5952F3FA71700896CD7 /* ExchangeDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeDetailViewModel.swift; sourceTree = "<group>"; };
+		396BD5972F3FA79700896CD7 /* AssetTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetTableViewCell.swift; sourceTree = "<group>"; };
+		396BD5992F3FA7B700896CD7 /* ExchangeDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeDetailViewController.swift; sourceTree = "<group>"; };
+		396BD59C2F3FA81200896CD7 /* AppCoordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
+		396BD59D2F3FA81200896CD7 /* HomeCoordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HomeCoordinator.swift; sourceTree = "<group>"; };
+		396BD59E2F3FA81200896CD7 /* Coordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Coordinator.swift; sourceTree = "<group>"; };
+		396BD5A22F3FCB0400896CD7 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Localizable.strings; sourceTree = "<group>"; };
+		396BD5A52F3FCC8F00896CD7 /* Strings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -113,10 +133,12 @@
 		396BD5462F3E5CD500896CD7 /* MercadoBitcoin */ = {
 			isa = PBXGroup;
 			children = (
+				396BD5A42F3FCB1800896CD7 /* Generated */,
+				396BD59B2F3FA81200896CD7 /* Coordinators */,
 				396BD58C2F3F9E3800896CD7 /* Home */,
 				396BD5852F3F9DAA00896CD7 /* Model */,
 				396BD5802F3ED41500896CD7 /* Services */,
-				396BD57F2F3E89A200896CD7 /* Resource */,
+				396BD57F2F3E89A200896CD7 /* Resources */,
 				396BD57E2F3E898200896CD7 /* Supporting Files */,
 				396BD57D2F3E896200896CD7 /* Detail */,
 				396BD5792F3E87BD00896CD7 /* Utils */,
@@ -154,6 +176,9 @@
 		396BD57D2F3E896200896CD7 /* Detail */ = {
 			isa = PBXGroup;
 			children = (
+				396BD5952F3FA71700896CD7 /* ExchangeDetailViewModel.swift */,
+				396BD5972F3FA79700896CD7 /* AssetTableViewCell.swift */,
+				396BD5992F3FA7B700896CD7 /* ExchangeDetailViewController.swift */,
 			);
 			path = Detail;
 			sourceTree = "<group>";
@@ -168,12 +193,13 @@
 			path = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		396BD57F2F3E89A200896CD7 /* Resource */ = {
+		396BD57F2F3E89A200896CD7 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
 				396BD5502F3E5CD600896CD7 /* Assets.xcassets */,
+				396BD5A22F3FCB0400896CD7 /* Localizable.strings */,
 			);
-			path = Resource;
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		396BD5802F3ED41500896CD7 /* Services */ = {
@@ -191,6 +217,7 @@
 				396BD5862F3F9DBF00896CD7 /* ExchangeDetailResponse.swift */,
 				396BD5882F3F9DE100896CD7 /* ExchangeListResponse.swift */,
 				396BD58A2F3F9DF800896CD7 /* Status.swift */,
+				396BD5912F3FA59B00896CD7 /* ExchangeAssetsResponse.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -200,8 +227,27 @@
 			children = (
 				396BD58D2F3F9E5C00896CD7 /* HomeViewController.swift */,
 				396BD58F2F3F9ED700896CD7 /* ExchangeTableViewCell.swift */,
+				396BD5932F3FA6ED00896CD7 /* HomeViewModel.swift */,
 			);
 			path = Home;
+			sourceTree = "<group>";
+		};
+		396BD59B2F3FA81200896CD7 /* Coordinators */ = {
+			isa = PBXGroup;
+			children = (
+				396BD59C2F3FA81200896CD7 /* AppCoordinator.swift */,
+				396BD59D2F3FA81200896CD7 /* HomeCoordinator.swift */,
+				396BD59E2F3FA81200896CD7 /* Coordinator.swift */,
+			);
+			path = Coordinators;
+			sourceTree = "<group>";
+		};
+		396BD5A42F3FCB1800896CD7 /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				396BD5A52F3FCC8F00896CD7 /* Strings.swift */,
+			);
+			path = Generated;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -309,6 +355,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				396BD5542F3E5CD600896CD7 /* LaunchScreen.storyboard in Resources */,
+				396BD5A32F3FCB0400896CD7 /* Localizable.strings in Resources */,
 				396BD5512F3E5CD600896CD7 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -334,17 +381,26 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				396BD5922F3FA59B00896CD7 /* ExchangeAssetsResponse.swift in Sources */,
 				396BD5902F3F9ED700896CD7 /* ExchangeTableViewCell.swift in Sources */,
+				396BD5A62F3FCC8F00896CD7 /* Strings.swift in Sources */,
+				396BD59F2F3FA81200896CD7 /* AppCoordinator.swift in Sources */,
 				396BD5842F3ED43C00896CD7 /* HomeService.swift in Sources */,
 				396BD58B2F3F9DF800896CD7 /* Status.swift in Sources */,
+				396BD5962F3FA71700896CD7 /* ExchangeDetailViewModel.swift in Sources */,
+				396BD5A12F3FA81200896CD7 /* Coordinator.swift in Sources */,
 				396BD5822F3ED42600896CD7 /* HomeRouter.swift in Sources */,
 				396BD5482F3E5CD500896CD7 /* AppDelegate.swift in Sources */,
 				396BD58E2F3F9E5C00896CD7 /* HomeViewController.swift in Sources */,
 				396BD5872F3F9DBF00896CD7 /* ExchangeDetailResponse.swift in Sources */,
+				396BD5942F3FA6ED00896CD7 /* HomeViewModel.swift in Sources */,
+				396BD5A02F3FA81200896CD7 /* HomeCoordinator.swift in Sources */,
+				396BD59A2F3FA7B700896CD7 /* ExchangeDetailViewController.swift in Sources */,
 				396BD5892F3F9DE100896CD7 /* ExchangeListResponse.swift in Sources */,
 				396BD5782F3E879E00896CD7 /* Network.swift in Sources */,
 				396BD57B2F3E87F900896CD7 /* CodeView.swift in Sources */,
 				396BD54A2F3E5CD500896CD7 /* SceneDelegate.swift in Sources */,
+				396BD5982F3FA79700896CD7 /* AssetTableViewCell.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

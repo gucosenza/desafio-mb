@@ -10,12 +10,8 @@ import UIKit
 class HomeViewController: UIViewController {
     
     // MARK: - Properties
-    private let service: HomeServiceProtocol
-    private var exchanges: [ExchangeDetail] = []
-    private var isLoading = false
-    private var hasMoreData = true
-    private var currentPage = 1
-    private let pageSize = 20
+    private let viewModel: HomeViewModelProtocol
+    private weak var coordinator: HomeCoordinator?
     
     // MARK: - UI Components
     private lazy var tableView: UITableView = {
@@ -62,7 +58,9 @@ class HomeViewController: UIViewController {
     }()
     
     private lazy var loadingFooterView: UIView = {
-        let view = UIView(frame: CGRect(x: 0, y: 0, width: tableView.frame.width, height: 50))
+        let view = UIView()
+        view.frame = CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 50)
+        
         let activityIndicator = UIActivityIndicatorView(style: .medium)
         activityIndicator.translatesAutoresizingMaskIntoConstraints = false
         activityIndicator.startAnimating()
@@ -77,8 +75,9 @@ class HomeViewController: UIViewController {
     }()
     
     // MARK: - Initialization
-    init(service: HomeServiceProtocol = HomeService()) {
-        self.service = service
+    init(viewModel: HomeViewModelProtocol, coordinator: HomeCoordinator) {
+        self.viewModel = viewModel
+        self.coordinator = coordinator
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -90,7 +89,8 @@ class HomeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupViews()
-        loadInitialData()
+        setupBindings()
+        viewModel.loadInitialData()
     }
     
     // MARK: - Setup
@@ -114,98 +114,41 @@ class HomeViewController: UIViewController {
         ])
     }
     
-    // MARK: - Data Loading
-    private func loadInitialData() {
-        showLoading(true)
-        loadExchanges(page: 1)
-    }
-    
-    private func loadExchanges(page: Int) {
-        guard !isLoading && hasMoreData else { return }
+    private func setupBindings() {
+        viewModel.onExchangesUpdated = { [weak self] in
+            self?.tableView.reloadData()
+        }
         
-        isLoading = true
-        
-        service.fetchExchangeList(start: (page - 1) * pageSize + 1, limit: pageSize) { [weak self] result in
-            guard let self = self else { return }
-            
-            switch result {
-            case .success(let response):
-                let exchangeIds = response.data.map { $0.id }
-                
-                if exchangeIds.isEmpty {
-                    self.hasMoreData = false
-                    self.isLoading = false
-                    self.showLoading(false)
-                    return
-                }
-                
-                // Buscar detalhes das corretoras
-                self.service.fetchExchangeDetails(ids: exchangeIds) { [weak self] detailsResult in
-                    guard let self = self else { return }
-                    
-                    switch detailsResult {
-                    case .success(let details):
-                        DispatchQueue.main.async {
-                            if page == 1 {
-                                self.exchanges = details
-                            } else {
-                                self.exchanges.append(contentsOf: details)
-                            }
-                            
-                            self.tableView.reloadData()
-                            self.isLoading = false
-                            self.currentPage = page
-                            
-                            // Se recebemos menos itens que o esperado, não há mais dados
-                            if details.count < self.pageSize {
-                                self.hasMoreData = false
-                            }
-                            
-                            // Esconder loading apenas na primeira página
-                            if page == 1 {
-                                self.showLoading(false)
-                            } else {
-                                self.tableView.tableFooterView = nil
-                            }
-                        }
-                        
-                    case .failure(let error):
-                        DispatchQueue.main.async {
-                            self.isLoading = false
-                            if page == 1 {
-                                self.showLoading(false)
-                                self.showError(error)
-                            } else {
-                                self.tableView.tableFooterView = nil
-                            }
-                        }
-                    }
-                }
-                
-            case .failure(let error):
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    if page == 1 {
-                        self.showLoading(false)
-                        self.showError(error)
-                    } else {
-                        self.tableView.tableFooterView = nil
-                    }
-                }
+        viewModel.onLoadingChanged = { [weak self] state in
+            switch state {
+            case .initial(let isLoading):
+                self?.showInitialLoading(isLoading)
+            case .pagination(let isLoading):
+                self?.showPaginationLoading(isLoading)
             }
+        }
+
+        
+        viewModel.onError = { [weak self] error in
+            self?.showError(error)
         }
     }
     
-    private func loadMoreExchanges() {
-        guard !isLoading && hasMoreData else { return }
-        tableView.tableFooterView = loadingFooterView
-        loadExchanges(page: currentPage + 1)
-    }
-    
     // MARK: - UI Helpers
-    private func showLoading(_ show: Bool) {
+    private func showInitialLoading(_ show: Bool) {
         loadingView.isHidden = !show
         tableView.isHidden = show
+    }
+    
+    private func showPaginationLoading(_ show: Bool) {
+        if show {
+            // Atualizar o frame do footer antes de exibir
+            let width = tableView.bounds.width > 0 ? tableView.bounds.width : UIScreen.main.bounds.width
+            loadingFooterView.frame = CGRect(x: 0, y: 0, width: width, height: 50)
+            tableView.tableFooterView = loadingFooterView
+        } else {
+            tableView.tableFooterView = nil
+        }
     }
     
     private func showError(_ error: Error) {
@@ -214,8 +157,8 @@ class HomeViewController: UIViewController {
             message: error.localizedDescription,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Tentar novamente", style: .default) { [weak self] _ in
-            self?.loadInitialData()
+        alert.addAction(UIAlertAction(title: MBLocalizable.Home.tryAgain, style: .default) { [weak self] _ in
+            self?.viewModel.loadInitialData()
         })
         alert.addAction(UIAlertAction(title: "OK", style: .cancel))
         present(alert, animated: true)
@@ -225,12 +168,12 @@ class HomeViewController: UIViewController {
 // MARK: - UITableViewDataSource
 extension HomeViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return exchanges.count
+        return viewModel.exchanges.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "ExchangeCell", for: indexPath) as! ExchangeTableViewCell
-        cell.configure(with: exchanges[indexPath.row])
+        cell.configure(with: viewModel.exchanges[indexPath.row])
         return cell
     }
 }
@@ -239,8 +182,14 @@ extension HomeViewController: UITableViewDataSource {
 extension HomeViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         // Scroll infinito: quando estiver próximo do final, carregar mais dados
-        if indexPath.row >= exchanges.count - 3 && hasMoreData && !isLoading {
-            loadMoreExchanges()
+        if indexPath.row >= viewModel.exchanges.count - 3 && viewModel.hasMoreData && !viewModel.isLoading {
+            viewModel.loadMoreExchanges()
         }
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        let exchange = viewModel.exchanges[indexPath.row]
+        coordinator?.showExchangeDetail(exchange: exchange)
     }
 }

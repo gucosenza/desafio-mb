@@ -10,6 +10,7 @@ import Foundation
 internal enum HomeRouter: RouterProtocol {
     case exchangeList(start: Int, limit: Int)
     case exchangeDetails(ids: [Int])
+    case exchangeAssets(id: Int)
 
     var method: HTTPMethod {
         return .GET
@@ -30,6 +31,13 @@ internal enum HomeRouter: RouterProtocol {
             var components = URLComponents(string: "https://pro-api.coinmarketcap.com/v1/exchange/info")!
             components.queryItems = [
                 URLQueryItem(name: "id", value: idsString)
+            ]
+            return components.url?.absoluteString ?? ""
+            
+        case .exchangeAssets(let id):
+            var components = URLComponents(string: "https://pro-api.coinmarketcap.com/v1/exchange/assets")!
+            components.queryItems = [
+                URLQueryItem(name: "id", value: "\(id)")
             ]
             return components.url?.absoluteString ?? ""
         }

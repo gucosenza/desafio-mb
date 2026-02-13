@@ -1,0 +1,9 @@
+strings:
+  inputs:
+    - MercadoBitcoin/Resources/Localizable.strings
+  outputs:
+    - templateName: structured-swift5
+      output: MercadoBitcoin/Generated/Strings.swift
+      params:
+        publicAccess: false
+        enumName: MBLocalizable
