@@ -38,6 +38,7 @@ public protocol RouterProtocol {
     var body: Data? { get }
     var timeoutInterval: TimeInterval? { get }
     var additionalInfo: [String: Any]? { get }
+    var queryString: [String: Any]? { get }
 }
 
 public protocol RequestProvider {
@@ -45,45 +46,100 @@ public protocol RequestProvider {
 }
 
 public class NetworkRequest: RequestProvider {
-
     public func make(request: RouterProtocol, completion: @escaping (Response) -> Void) {
-        guard let url = URL(string: request.endpoint) else {
-            completion(Response(error: NSError(domain: "NetworkError", code: -1, userInfo: [NSLocalizedDescriptionKey: "Invalid URL"])))
+        
+        guard var components = URLComponents(string: request.endpoint) else {
+            completion(Response(error: networkError("Invalid URL")))
             return
         }
-
-        var urlRequest = URLRequest(url: url, timeoutInterval: request.timeoutInterval ?? 30.0)
+        
+        // MARK: - Query Params
+        if let queryString = request.queryString {
+            components.queryItems = queryString.flatMap { key, value in
+                buildQueryItems(key: key, value: value)
+            }
+        }
+        
+        guard let url = components.url else {
+            completion(Response(error: networkError("Invalid URL with query parameters")))
+            return
+        }
+        
+        var urlRequest = URLRequest(
+            url: url,
+            timeoutInterval: request.timeoutInterval ?? 30.0
+        )
+        
         urlRequest.httpMethod = request.method.rawValue
         urlRequest.httpBody = request.body
         
-        // Adicionar headers
-        if let headers = request.headers {
-            for (key, value) in headers {
-                urlRequest.setValue(value, forHTTPHeaderField: key)
-            }
+        request.headers?.forEach {
+            urlRequest.setValue($0.value, forHTTPHeaderField: $0.key)
         }
-
+        
         let task = URLSession.shared.dataTask(with: urlRequest) { data, response, error in
+            
             if let error = error {
                 completion(Response(error: error))
-            } else if let data = data, let response = response as? HTTPURLResponse {
-              if response.statusCode == 200 {
-                  completion(Response(response: response, data: data))
-              } else {
-                  let error = NSError(
-                      domain: "NetworkError",
-                      code: response.statusCode,
-                      userInfo: [NSLocalizedDescriptionKey: "HTTP Error: \(response.statusCode)"]
-                  )
-                  completion(Response(response: response, error: error))
-              }
+                return
+            }
+            
+            guard let httpResponse = response as? HTTPURLResponse else {
+                completion(Response(error: self.networkError("Invalid response")))
+                return
+            }
+            
+            guard let data = data else {
+                completion(Response(response: httpResponse,
+                                    error: self.networkError("Empty response data")))
+                return
+            }
+            
+            if (200...299).contains(httpResponse.statusCode) {
+                completion(Response(response: httpResponse, data: data))
             } else {
-                completion(Response(error: NSError(domain: "NetworkError", code: -1, userInfo: [NSLocalizedDescriptionKey: "Unknown error"])))
+                completion(Response(
+                    response: httpResponse,
+                    error: self.networkError("HTTP Error: \(httpResponse.statusCode)",
+                                        code: httpResponse.statusCode)
+                ))
             }
         }
-
+        
         task.resume()
     }
-
+    
+    private func buildQueryItems(key: String, value: Any) -> [URLQueryItem] {
+        
+        switch value {
+            
+        case let string as String:
+            return [URLQueryItem(name: key, value: string)]
+            
+        case let int as Int:
+            return [URLQueryItem(name: key, value: String(int))]
+            
+        case let double as Double:
+            return [URLQueryItem(name: key, value: String(double))]
+            
+        case let bool as Bool:
+            return [URLQueryItem(name: key, value: bool ? "true" : "false")]
+            
+        case let array as [Any]:
+            return array.compactMap {
+                URLQueryItem(name: key, value: "\($0)")
+            }
+            
+        default:
+            return []
+        }
+    }
+    
+    private func networkError(_ message: String, code: Int = -1) -> NSError {
+        return NSError(
+            domain: "NetworkError",
+            code: code,
+            userInfo: [NSLocalizedDescriptionKey: message]
+        )
+    }
 }
-

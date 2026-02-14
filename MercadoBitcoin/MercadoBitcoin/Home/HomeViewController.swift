@@ -20,52 +20,23 @@ class HomeViewController: UIViewController {
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(ExchangeTableViewCell.self, forCellReuseIdentifier: "ExchangeCell")
-        tableView.separatorStyle = .singleLine
+        tableView.separatorStyle = .none
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 100
         tableView.backgroundColor = .systemBackground
+        tableView.isAccessibilityElement = false
         return tableView
-    }()
-    
-    private lazy var loadingView: UIView = {
-        let view = UIView()
-        view.translatesAutoresizingMaskIntoConstraints = false
-        view.backgroundColor = .systemBackground
-        view.isHidden = true
-        
-        let activityIndicator = UIActivityIndicatorView(style: .large)
-        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
-        activityIndicator.startAnimating()
-        
-        let label = UILabel()
-        label.translatesAutoresizingMaskIntoConstraints = false
-        label.text = "Carregando corretoras..."
-        label.font = .systemFont(ofSize: 16, weight: .medium)
-        label.textColor = .secondaryLabel
-        label.textAlignment = .center
-        
-        view.addSubview(activityIndicator)
-        view.addSubview(label)
-        
-        NSLayoutConstraint.activate([
-            activityIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            activityIndicator.centerYAnchor.constraint(equalTo: view.centerYAnchor, constant: -20),
-            label.topAnchor.constraint(equalTo: activityIndicator.bottomAnchor, constant: 16),
-            label.centerXAnchor.constraint(equalTo: view.centerXAnchor)
-        ])
-        
-        return view
     }()
     
     private lazy var loadingFooterView: UIView = {
         let view = UIView()
         view.frame = CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 50)
-        
+
         let activityIndicator = UIActivityIndicatorView(style: .medium)
         activityIndicator.translatesAutoresizingMaskIntoConstraints = false
         activityIndicator.startAnimating()
         view.addSubview(activityIndicator)
-        
+
         NSLayoutConstraint.activate([
             activityIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             activityIndicator.centerYAnchor.constraint(equalTo: view.centerYAnchor)
@@ -73,6 +44,8 @@ class HomeViewController: UIViewController {
         
         return view
     }()
+
+    private var loadingView = LoadingView(.home)
     
     // MARK: - Initialization
     init(viewModel: HomeViewModelProtocol, coordinator: HomeCoordinator) {
@@ -93,27 +66,6 @@ class HomeViewController: UIViewController {
         viewModel.loadInitialData()
     }
     
-    // MARK: - Setup
-    private func setupViews() {
-        title = "Corretoras"
-        view.backgroundColor = .systemBackground
-        
-        view.addSubview(tableView)
-        view.addSubview(loadingView)
-        
-        NSLayoutConstraint.activate([
-            tableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            
-            loadingView.topAnchor.constraint(equalTo: view.topAnchor),
-            loadingView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            loadingView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            loadingView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
-    }
-    
     private func setupBindings() {
         viewModel.onExchangesUpdated = { [weak self] in
             self?.tableView.reloadData()
@@ -127,7 +79,6 @@ class HomeViewController: UIViewController {
                 self?.showPaginationLoading(isLoading)
             }
         }
-
         
         viewModel.onError = { [weak self] error in
             self?.showError(error)
@@ -142,7 +93,6 @@ class HomeViewController: UIViewController {
     
     private func showPaginationLoading(_ show: Bool) {
         if show {
-            // Atualizar o frame do footer antes de exibir
             let width = tableView.bounds.width > 0 ? tableView.bounds.width : UIScreen.main.bounds.width
             loadingFooterView.frame = CGRect(x: 0, y: 0, width: width, height: 50)
             tableView.tableFooterView = loadingFooterView
@@ -153,16 +103,44 @@ class HomeViewController: UIViewController {
     
     private func showError(_ error: Error) {
         let alert = UIAlertController(
-            title: "Erro",
+            title: MBLocalizable.Home.Alert.error,
             message: error.localizedDescription,
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: MBLocalizable.Home.tryAgain, style: .default) { [weak self] _ in
             self?.viewModel.loadInitialData()
         })
-        alert.addAction(UIAlertAction(title: "OK", style: .cancel))
+        alert.addAction(UIAlertAction(title: MBLocalizable.Home.Alert.ok, style: .cancel))
         present(alert, animated: true)
     }
+}
+
+extension HomeViewController: CodeView {
+    func render() {
+        title = MBLocalizable.Home.title
+        view.backgroundColor = .systemBackground
+    }
+    
+    func buildViewHierarchy() {
+        view.addSubview(tableView)
+        view.addSubview(loadingView)
+    }
+    
+    func setupConstraints() {
+        NSLayoutConstraint.activate([
+            tableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            
+            loadingView.topAnchor.constraint(equalTo: view.topAnchor),
+            loadingView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            loadingView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            loadingView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+    }
+    
+    func configureAccessibility() {}
 }
 
 // MARK: - UITableViewDataSource
@@ -181,7 +159,6 @@ extension HomeViewController: UITableViewDataSource {
 // MARK: - UITableViewDelegate
 extension HomeViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        // Scroll infinito: quando estiver próximo do final, carregar mais dados
         if indexPath.row >= viewModel.exchanges.count - 3 && viewModel.hasMoreData && !viewModel.isLoading {
             viewModel.loadMoreExchanges()
         }

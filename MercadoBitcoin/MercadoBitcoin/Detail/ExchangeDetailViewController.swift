@@ -126,37 +126,9 @@ class ExchangeDetailViewController: UIViewController {
         tableView.backgroundColor = .systemBackground
         return tableView
     }()
-    
-    private lazy var loadingView: UIView = {
-        let view = UIView()
-        view.translatesAutoresizingMaskIntoConstraints = false
-        view.backgroundColor = .systemBackground
-        view.isHidden = true
-        
-        let activityIndicator = UIActivityIndicatorView(style: .large)
-        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
-        activityIndicator.startAnimating()
-        
-        let label = UILabel()
-        label.translatesAutoresizingMaskIntoConstraints = false
-        label.text = "Carregando moedas..."
-        label.font = .systemFont(ofSize: 16, weight: .medium)
-        label.textColor = .secondaryLabel
-        label.textAlignment = .center
-        
-        view.addSubview(activityIndicator)
-        view.addSubview(label)
-        
-        NSLayoutConstraint.activate([
-            activityIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            activityIndicator.centerYAnchor.constraint(equalTo: view.centerYAnchor, constant: -20),
-            label.topAnchor.constraint(equalTo: activityIndicator.bottomAnchor, constant: 16),
-            label.centerXAnchor.constraint(equalTo: view.centerXAnchor)
-        ])
-        
-        return view
-    }()
-    
+
+    private var loadingView = LoadingView(.detail)
+
     // MARK: - Initialization
     init(viewModel: ExchangeDetailViewModelProtocol) {
         self.viewModel = viewModel

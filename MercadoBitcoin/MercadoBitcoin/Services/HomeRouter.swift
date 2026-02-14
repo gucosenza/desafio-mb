@@ -18,28 +18,14 @@ internal enum HomeRouter: RouterProtocol {
 
     var endpoint: String {
         switch self {
-        case .exchangeList(let start, let limit):
-            var components = URLComponents(string: "https://pro-api.coinmarketcap.com/v1/exchange/map")!
-            components.queryItems = [
-                URLQueryItem(name: "start", value: "\(start)"),
-                URLQueryItem(name: "limit", value: "\(limit)")
-            ]
-            return components.url?.absoluteString ?? ""
+        case .exchangeList(_, _):
+            return "https://pro-api.coinmarketcap.com/v1/exchange/map"
             
-        case .exchangeDetails(let ids):
-            let idsString = ids.map { String($0) }.joined(separator: ",")
-            var components = URLComponents(string: "https://pro-api.coinmarketcap.com/v1/exchange/info")!
-            components.queryItems = [
-                URLQueryItem(name: "id", value: idsString)
-            ]
-            return components.url?.absoluteString ?? ""
+        case .exchangeDetails(_):
+            return "https://pro-api.coinmarketcap.com/v1/exchange/info"
             
-        case .exchangeAssets(let id):
-            var components = URLComponents(string: "https://pro-api.coinmarketcap.com/v1/exchange/assets")!
-            components.queryItems = [
-                URLQueryItem(name: "id", value: "\(id)")
-            ]
-            return components.url?.absoluteString ?? ""
+        case .exchangeAssets(_):
+            return "https://pro-api.coinmarketcap.com/v1/exchange/assets"
         }
     }
 
@@ -55,10 +41,31 @@ internal enum HomeRouter: RouterProtocol {
     }
 
     var timeoutInterval: TimeInterval? {
-        return 30.0
+        return 10.0
     }
 
     var additionalInfo: [String: Any]? {
         return nil
+    }
+    
+    var queryString: [String : Any]? {
+        switch self {
+        case let .exchangeList(start,limit):
+            return [
+                "start": start,
+                "limit" :limit
+            ]
+            
+        case .exchangeDetails(let ids):
+            let idsString = ids.map { String($0) }.joined(separator: ",")
+            return [
+                "id": idsString
+            ]
+            
+        case .exchangeAssets(let id):
+            return [
+                "id": id
+            ]
+        }
     }
 }

@@ -33,6 +33,10 @@
 		396BD5A12F3FA81200896CD7 /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD59E2F3FA81200896CD7 /* Coordinator.swift */; };
 		396BD5A32F3FCB0400896CD7 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 396BD5A22F3FCB0400896CD7 /* Localizable.strings */; };
 		396BD5A62F3FCC8F00896CD7 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5A52F3FCC8F00896CD7 /* Strings.swift */; };
+		396BD5A82F3FE88900896CD7 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5A72F3FE88900896CD7 /* LoadingView.swift */; };
+		396BD5AC2F411CC300896CD7 /* String+Date.swift .swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5AB2F411CC300896CD7 /* String+Date.swift .swift */; };
+		396BD5AE2F411DD500896CD7 /* Double+Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5AD2F411DD500896CD7 /* Double+Currency.swift */; };
+		396BD5B02F4120CB00896CD7 /* Optional.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5AF2F4120CB00896CD7 /* Optional.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -83,6 +87,10 @@
 		396BD59E2F3FA81200896CD7 /* Coordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Coordinator.swift; sourceTree = "<group>"; };
 		396BD5A22F3FCB0400896CD7 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Localizable.strings; sourceTree = "<group>"; };
 		396BD5A52F3FCC8F00896CD7 /* Strings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
+		396BD5A72F3FE88900896CD7 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		396BD5AB2F411CC300896CD7 /* String+Date.swift .swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Date.swift .swift"; sourceTree = "<group>"; };
+		396BD5AD2F411DD500896CD7 /* Double+Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Double+Currency.swift"; sourceTree = "<group>"; };
+		396BD5AF2F4120CB00896CD7 /* Optional.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Optional.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -169,6 +177,10 @@
 			children = (
 				396BD5772F3E879E00896CD7 /* Network.swift */,
 				396BD57A2F3E87F900896CD7 /* CodeView.swift */,
+				396BD5A72F3FE88900896CD7 /* LoadingView.swift */,
+				396BD5AB2F411CC300896CD7 /* String+Date.swift .swift */,
+				396BD5AD2F411DD500896CD7 /* Double+Currency.swift */,
+				396BD5AF2F4120CB00896CD7 /* Optional.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -386,10 +398,13 @@
 				396BD5A62F3FCC8F00896CD7 /* Strings.swift in Sources */,
 				396BD59F2F3FA81200896CD7 /* AppCoordinator.swift in Sources */,
 				396BD5842F3ED43C00896CD7 /* HomeService.swift in Sources */,
+				396BD5A82F3FE88900896CD7 /* LoadingView.swift in Sources */,
 				396BD58B2F3F9DF800896CD7 /* Status.swift in Sources */,
 				396BD5962F3FA71700896CD7 /* ExchangeDetailViewModel.swift in Sources */,
+				396BD5AE2F411DD500896CD7 /* Double+Currency.swift in Sources */,
 				396BD5A12F3FA81200896CD7 /* Coordinator.swift in Sources */,
 				396BD5822F3ED42600896CD7 /* HomeRouter.swift in Sources */,
+				396BD5AC2F411CC300896CD7 /* String+Date.swift .swift in Sources */,
 				396BD5482F3E5CD500896CD7 /* AppDelegate.swift in Sources */,
 				396BD58E2F3F9E5C00896CD7 /* HomeViewController.swift in Sources */,
 				396BD5872F3F9DBF00896CD7 /* ExchangeDetailResponse.swift in Sources */,
@@ -401,6 +416,7 @@
 				396BD57B2F3E87F900896CD7 /* CodeView.swift in Sources */,
 				396BD54A2F3E5CD500896CD7 /* SceneDelegate.swift in Sources */,
 				396BD5982F3FA79700896CD7 /* AssetTableViewCell.swift in Sources */,
+				396BD5B02F4120CB00896CD7 /* Optional.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

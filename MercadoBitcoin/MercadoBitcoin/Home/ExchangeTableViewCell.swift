@@ -63,17 +63,67 @@ class ExchangeTableViewCell: UITableViewCell {
         fatalError("init(coder:) has not been implemented")
     }
     
-    // MARK: - Setup
-    private func setupViews() {
+    // MARK: - Configuration
+    func configure(with exchange: ExchangeDetail) {
+        nameLabel.text = exchange.name
+        volumeLabel.text = exchange.spotVolumeUsd.toUSDVolumeText()
+        dateLaunchedLabel.text = exchange.dateLaunched.toBrazilianDateText()
+        loadLogo(from: exchange.logo)
+    }
+    
+    // MARK: - Helper Methods
+    private func loadLogo(from urlString: String?) {
+        guard let urlString = urlString,
+              let url = URL(string: urlString) else {
+            logoImageView.image = UIImage(systemName: "photo")
+            logoImageView.tintColor = .secondaryLabel
+            return
+        }
+        
+        logoImageView.image = nil
+        
+        URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
+            guard let self = self,
+                  let data = data,
+                  let image = UIImage(data: data) else {
+                DispatchQueue.main.async {
+                    self?.logoImageView.image = UIImage(systemName: "photo")
+                    self?.logoImageView.tintColor = .secondaryLabel
+                }
+                return
+            }
+            
+            DispatchQueue.main.async {
+                self.logoImageView.image = image
+            }
+        }.resume()
+    }
+    
+    // MARK: - Reuse
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        logoImageView.image = nil
+        nameLabel.text = nil
+        volumeLabel.text = nil
+        dateLaunchedLabel.text = nil
+    }
+}
+
+extension ExchangeTableViewCell: CodeView {
+    internal func render() {
         backgroundColor = .clear
         selectionStyle = .none
-        
+    }
+    
+    internal func buildViewHierarchy() {
         contentView.addSubview(containerView)
         containerView.addSubview(logoImageView)
         containerView.addSubview(nameLabel)
         containerView.addSubview(volumeLabel)
         containerView.addSubview(dateLaunchedLabel)
-        
+    }
+    
+    internal func setupConstraints() {
         NSLayoutConstraint.activate([
             containerView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
             containerView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
@@ -100,82 +150,5 @@ class ExchangeTableViewCell: UITableViewCell {
         ])
     }
     
-    // MARK: - Configuration
-    func configure(with exchange: ExchangeDetail) {
-        nameLabel.text = exchange.name
-        
-        // Configurar volume
-        if let volume = exchange.spotVolumeUsd {
-            let formatter = NumberFormatter()
-            formatter.numberStyle = .currency
-            formatter.currencyCode = "USD"
-            formatter.maximumFractionDigits = 0
-            volumeLabel.text = "Volume: \(formatter.string(from: NSNumber(value: volume)) ?? "$0")"
-        } else {
-            volumeLabel.text = "Volume: N/A"
-        }
-        
-        // Configurar data de lançamento
-        if let dateLaunched = exchange.dateLaunched {
-            dateLaunchedLabel.text = "Lançado em: \(formatDate(dateLaunched))"
-        } else {
-            dateLaunchedLabel.text = "Data de lançamento: N/A"
-        }
-        
-        // Carregar logo
-        loadLogo(from: exchange.logo)
-    }
-    
-    // MARK: - Helper Methods
-    private func loadLogo(from urlString: String?) {
-        guard let urlString = urlString,
-              let url = URL(string: urlString) else {
-            logoImageView.image = UIImage(systemName: "photo")
-            logoImageView.tintColor = .secondaryLabel
-            return
-        }
-        
-        // Resetar imagem enquanto carrega
-        logoImageView.image = nil
-        
-        // Carregar imagem de forma assíncrona
-        URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
-            guard let self = self,
-                  let data = data,
-                  let image = UIImage(data: data) else {
-                DispatchQueue.main.async {
-                    self?.logoImageView.image = UIImage(systemName: "photo")
-                    self?.logoImageView.tintColor = .secondaryLabel
-                }
-                return
-            }
-            
-            DispatchQueue.main.async {
-                self.logoImageView.image = image
-            }
-        }.resume()
-    }
-    
-    private func formatDate(_ dateString: String) -> String {
-        let inputFormatter = DateFormatter()
-        inputFormatter.dateFormat = "yyyy-MM-dd"
-        
-        if let date = inputFormatter.date(from: dateString) {
-            let outputFormatter = DateFormatter()
-            outputFormatter.dateFormat = "dd/MM/yyyy"
-            outputFormatter.locale = Locale(identifier: "pt_BR")
-            return outputFormatter.string(from: date)
-        }
-        
-        return dateString
-    }
-    
-    // MARK: - Reuse
-    override func prepareForReuse() {
-        super.prepareForReuse()
-        logoImageView.image = nil
-        nameLabel.text = nil
-        volumeLabel.text = nil
-        dateLaunchedLabel.text = nil
-    }
+    internal func configureAccessibility() {}
 }
