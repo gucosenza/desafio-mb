@@ -20,7 +20,11 @@ class HomeService: HomeServiceProtocol {
         self.networkService = networkService
     }
 
-    func fetchExchangeList(start: Int, limit: Int, completion: @escaping (Result<ExchangeListResponse, Error>) -> Void) {
+    func fetchExchangeList(
+        start: Int,
+        limit: Int,
+        completion: @escaping (Result<ExchangeListResponse, Error>) -> Void
+    ) {
         networkService.make(request: HomeRouter.exchangeList(start: start, limit: limit)) { result in
             guard let responseData = result.data else {
                 completion(
@@ -81,7 +85,7 @@ class HomeService: HomeServiceProtocol {
             }
         }
     }
-    
+
     func fetchExchangeAssets(id: Int, completion: @escaping (Result<ExchangeAssetsResponse, Error>) -> Void) {
         networkService.make(request: HomeRouter.exchangeAssets(id: id)) { result in
             guard let responseData = result.data else {
@@ -111,4 +115,3 @@ class HomeService: HomeServiceProtocol {
         }
     }
 }
-

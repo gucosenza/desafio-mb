@@ -8,9 +8,8 @@
 import Foundation
 
 extension Double {
-    
     // MARK: - Static Formatter (Performance Safe)
-    
+
     private static let usdFormatter: NumberFormatter = {
         let formatter = NumberFormatter()
         formatter.numberStyle = .currency
@@ -19,10 +18,10 @@ extension Double {
         formatter.locale = Locale(identifier: "en_US")
         return formatter
     }()
-    
+
     // MARK: - Public API
-    
+
     func toUSDString() -> String {
-        return Self.usdFormatter.string(from: NSNumber(value: self)) ?? String()
+        Self.usdFormatter.string(from: NSNumber(value: self)) ?? String()
     }
 }

@@ -16,7 +16,6 @@ protocol MainCoordinatorDelegate: AnyObject {
 }
 
 public class AppCoordinator: Coordinator {
-
     public var rootViewController: UINavigationController
 
     public required init(rootViewController: UINavigationController) {
@@ -29,7 +28,6 @@ public class AppCoordinator: Coordinator {
         viewController.delegate = self
         rootViewController.pushViewController(viewController, animated: true)
     }
-
 }
 
 extension AppCoordinator: MainCoordinatorDelegate {

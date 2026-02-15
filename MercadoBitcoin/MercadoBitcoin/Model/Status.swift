@@ -13,7 +13,7 @@ struct Status: Codable {
     let errorMessage: String?
     let elapsed: Int
     let creditCount: Int
-    
+
     enum CodingKeys: String, CodingKey {
         case timestamp
         case errorCode = "error_code"

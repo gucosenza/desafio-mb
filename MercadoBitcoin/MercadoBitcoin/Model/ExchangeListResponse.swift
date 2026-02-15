@@ -21,7 +21,7 @@ struct ExchangeListItem: Codable {
     let isActive: Int?
     let isListed: Int?
     let isRedistributable: Int?
-    
+
     enum CodingKeys: String, CodingKey {
         case id
         case name
@@ -33,4 +33,3 @@ struct ExchangeListItem: Codable {
         case isRedistributable = "is_redistributable"
     }
 }
-

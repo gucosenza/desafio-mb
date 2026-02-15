@@ -27,4 +27,3 @@ extension CodeView {
 
     func setupAdditionalConfiguration() { }
 }
-

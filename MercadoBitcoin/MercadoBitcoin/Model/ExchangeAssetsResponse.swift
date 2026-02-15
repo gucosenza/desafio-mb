@@ -19,7 +19,7 @@ struct ExchangeAsset: Codable {
     let balance: Double
     let platform: Platform
     let currency: Currency
-    
+
     enum CodingKeys: String, CodingKey {
         case walletAddress = "wallet_address"
         case balance
@@ -34,7 +34,7 @@ struct Platform: Codable {
     let cryptoId: Int
     let symbol: String
     let name: String
-    
+
     enum CodingKeys: String, CodingKey {
         case cryptoId = "crypto_id"
         case symbol
@@ -49,7 +49,7 @@ struct Currency: Codable {
     let priceUsd: Double
     let symbol: String
     let name: String
-    
+
     enum CodingKeys: String, CodingKey {
         case cryptoId = "crypto_id"
         case priceUsd = "price_usd"

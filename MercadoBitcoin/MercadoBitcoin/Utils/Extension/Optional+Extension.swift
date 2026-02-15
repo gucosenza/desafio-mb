@@ -8,54 +8,50 @@
 import Foundation
 
 extension Optional where Wrapped == Double {
-    
     func toUSDVolumeText(
         emptyText: String = MBLocalizable.Home.Cell.Volume.empty,
         zeroText: String = MBLocalizable.Home.Cell.Volume.zero
     ) -> String {
-        
-        guard let value = self else {
+        guard let self else {
             return emptyText
         }
-        
-        if value == 0 {
+
+        if self == 0 {
             return zeroText
         }
-        
-        return MBLocalizable.Home.Cell.volume(value.toUSDString())
+
+        return MBLocalizable.Home.Cell.volume(self.toUSDString())
     }
-    
+
     func toMakerFeeText(
         emptyText: String = MBLocalizable.Detail.Maker.empty
     ) -> String {
-        guard let value = self else {
+        guard let self else {
             return emptyText
         }
-        
-        return MBLocalizable.Detail.Maker.value(String(format: "%.4f", value))
+
+        return MBLocalizable.Detail.Maker.value(String(format: "%.4f", self))
     }
-    
+
     func toTakerFeeText(
         emptyText: String = MBLocalizable.Detail.Taker.empty
     ) -> String {
-        guard let value = self else {
+        guard let self else {
             return emptyText
         }
-        
-        return MBLocalizable.Detail.Taker.value(String(format: "%.4f", value))
+
+        return MBLocalizable.Detail.Taker.value(String(format: "%.4f", self))
     }
 }
 
 extension Optional where Wrapped == String {
-    
     func toBrazilianDateText(
         emptyText: String = MBLocalizable.Home.Cell.Date.empty
     ) -> String {
-        
-        guard let value = self else {
+        guard let self else {
             return emptyText
         }
-        
-        return MBLocalizable.Home.Cell.date(value.toBrazilianDate())
+
+        return MBLocalizable.Home.Cell.date(self.toBrazilianDate())
     }
 }

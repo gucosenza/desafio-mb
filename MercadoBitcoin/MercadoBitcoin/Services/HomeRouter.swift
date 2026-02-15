@@ -13,56 +13,56 @@ internal enum HomeRouter: RouterProtocol {
     case exchangeAssets(id: Int)
 
     var method: HTTPMethod {
-        return .GET
+        .GET
     }
 
     var endpoint: String {
         let path = "https://pro-api.coinmarketcap.com"
         switch self {
-        case .exchangeList(_, _):
+        case .exchangeList:
             return "\(path)/v1/exchange/map"
-            
-        case .exchangeDetails(_):
+
+        case .exchangeDetails:
             return "\(path)/v1/exchange/info"
-            
-        case .exchangeAssets(_):
+
+        case .exchangeAssets:
             return "\(path)/v1/exchange/assets"
         }
     }
 
     var headers: [String: String]? {
-        return [
+        [
             "X-CMC_PRO_API_KEY": "f64d7355458245a4be50f21056ac1d5f",
             "Accept": "application/json"
         ]
     }
 
     var body: Data? {
-        return nil
+        nil
     }
 
     var timeoutInterval: TimeInterval? {
-        return 10.0
+        10.0
     }
 
     var additionalInfo: [String: Any]? {
-        return nil
+        nil
     }
-    
-    var queryString: [String : Any]? {
+
+    var queryString: [String: Any]? {
         switch self {
-        case let .exchangeList(start,limit):
+        case let .exchangeList(start, limit):
             return [
                 "start": start,
-                "limit" :limit
+                "limit": limit
             ]
-            
+
         case .exchangeDetails(let ids):
             let idsString = ids.map { String($0) }.joined(separator: ",")
             return [
                 "id": idsString
             ]
-            
+
         case .exchangeAssets(let id):
             return [
                 "id": id

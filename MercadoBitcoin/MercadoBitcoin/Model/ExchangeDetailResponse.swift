@@ -47,7 +47,7 @@ struct ExchangeDetail: Codable {
     let spotVolumeUsd: Double?
     let spotVolumeLastUpdated: String?
     let weeklyVisits: Int?
-    
+
     enum CodingKeys: String, CodingKey {
         case id, name, slug, algorithm, description, notice, logo
         case countries, fiats, urls, tags, type

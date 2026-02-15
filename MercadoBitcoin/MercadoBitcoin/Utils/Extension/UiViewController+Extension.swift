@@ -8,7 +8,6 @@
 import UIKit
 
 extension UIViewController {
-    
     internal func showError(_ error: Error) {
         let alert = UIAlertController(
             title: MBLocalizable.Alert.error,
@@ -18,5 +17,4 @@ extension UIViewController {
         alert.addAction(UIAlertAction(title: MBLocalizable.Alert.ok, style: .default))
         present(alert, animated: true)
     }
-    
 }
