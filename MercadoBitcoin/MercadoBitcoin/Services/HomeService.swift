@@ -87,10 +87,11 @@ class HomeService: HomeServiceProtocol {
             guard let responseData = result.data else {
                 completion(
                     .failure(
-                        NSError(domain: "",
-                                code: 0,
-                                userInfo: [NSLocalizedDescriptionKey: "No data found."]
-                               )
+                        NSError(
+                            domain: "",
+                            code: 0,
+                            userInfo: [NSLocalizedDescriptionKey: "No data found."]
+                        )
                     )
                 )
                 return

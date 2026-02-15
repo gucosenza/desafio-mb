@@ -45,15 +45,34 @@ class AssetTableViewCell: UITableViewCell {
         fatalError("init(coder:) has not been implemented")
     }
     
-    // MARK: - Setup
-    private func setupViews() {
+    // MARK: - Configuration
+    func configure(with asset: ExchangeAsset) {
+        nameLabel.text = asset.currency.name
+        priceLabel.text = asset.currency.priceUsd.toUSDString()
+    }
+    
+    // MARK: - Reuse
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        nameLabel.text = nil
+        priceLabel.text = nil
+        priceLabel.textColor = .systemGreen
+    }
+}
+
+extension AssetTableViewCell: CodeView {
+    internal func render() {
         backgroundColor = .clear
         selectionStyle = .none
-        
+    }
+    
+    internal func buildViewHierarchy() {
         contentView.addSubview(containerView)
         containerView.addSubview(nameLabel)
         containerView.addSubview(priceLabel)
-        
+    }
+    
+    internal func setupConstraints() {
         NSLayoutConstraint.activate([
             containerView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 4),
             containerView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
@@ -70,27 +89,9 @@ class AssetTableViewCell: UITableViewCell {
         ])
     }
     
-    // MARK: - Configuration
-    func configure(with asset: Asset) {
-        nameLabel.text = asset.name
+    internal func configureAccessibility() {
         
-        if let price = asset.priceUsd {
-            let formatter = NumberFormatter()
-            formatter.numberStyle = .currency
-            formatter.currencyCode = "USD"
-            formatter.maximumFractionDigits = 2
-            priceLabel.text = formatter.string(from: NSNumber(value: price))
-        } else {
-            priceLabel.text = "N/A"
-            priceLabel.textColor = .secondaryLabel
-        }
     }
     
-    // MARK: - Reuse
-    override func prepareForReuse() {
-        super.prepareForReuse()
-        nameLabel.text = nil
-        priceLabel.text = nil
-        priceLabel.textColor = .systemGreen
-    }
+    
 }

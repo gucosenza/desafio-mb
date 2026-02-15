@@ -9,22 +9,51 @@ import Foundation
 
 struct ExchangeAssetsResponse: Codable {
     let status: Status
-    let data: ExchangeAssetsData
+    let data: [ExchangeAsset]
 }
 
-struct ExchangeAssetsData: Codable {
-    let id: Int
-    let name: String
-    let assets: [Asset]
-}
+// MARK: - Asset principal
 
-struct Asset: Codable {
-    let id: Int
-    let name: String
-    let priceUsd: Double?
+struct ExchangeAsset: Codable {
+    let walletAddress: String
+    let balance: Double
+    let platform: Platform
+    let currency: Currency
     
     enum CodingKeys: String, CodingKey {
-        case id, name
+        case walletAddress = "wallet_address"
+        case balance
+        case platform
+        case currency
+    }
+}
+
+// MARK: - Platform
+
+struct Platform: Codable {
+    let cryptoId: Int
+    let symbol: String
+    let name: String
+    
+    enum CodingKeys: String, CodingKey {
+        case cryptoId = "crypto_id"
+        case symbol
+        case name
+    }
+}
+
+// MARK: - Currency
+
+struct Currency: Codable {
+    let cryptoId: Int
+    let priceUsd: Double
+    let symbol: String
+    let name: String
+    
+    enum CodingKeys: String, CodingKey {
+        case cryptoId = "crypto_id"
         case priceUsd = "price_usd"
+        case symbol
+        case name
     }
 }

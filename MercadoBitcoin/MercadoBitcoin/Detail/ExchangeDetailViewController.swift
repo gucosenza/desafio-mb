@@ -109,7 +109,7 @@ class ExchangeDetailViewController: UIViewController {
     private lazy var assetsTitleLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.text = "Moedas"
+        label.text = MBLocalizable.Detail.Coin.title
         label.font = .systemFont(ofSize: 20, weight: .bold)
         label.textColor = .label
         return label
@@ -121,7 +121,7 @@ class ExchangeDetailViewController: UIViewController {
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(AssetTableViewCell.self, forCellReuseIdentifier: "AssetCell")
-        tableView.separatorStyle = .singleLine
+        tableView.separatorStyle = .none
         tableView.isScrollEnabled = false
         tableView.backgroundColor = .systemBackground
         return tableView
@@ -148,11 +148,124 @@ class ExchangeDetailViewController: UIViewController {
         viewModel.loadAssets()
     }
     
-    // MARK: - Setup
-    private func setupViews() {
-        title = "Detalhes"
-        view.backgroundColor = .systemBackground
+    private func setupBindings() {
+        viewModel.onAssetsUpdated = { [weak self] in
+            DispatchQueue.main.async {
+                self?.tableView.reloadData()
+                self?.updateTableViewHeight()
+            }
+        }
         
+        viewModel.onLoadingChanged = { [weak self] isLoading in
+            DispatchQueue.main.async {
+                self?.showLoading(isLoading)
+            }
+        }
+        
+        viewModel.onError = { [weak self] error in
+            DispatchQueue.main.async {
+                self?.showError(error)
+            }
+        }
+    }
+    
+    private func configureExchangeDetails() {
+        let exchange = viewModel.exchange
+        
+        nameLabel.text = exchange.name
+        idLabel.text = MBLocalizable.Detail.id(exchange.id)
+        
+        if let description = exchange.description, !description.isEmpty {
+            descriptionLabel.text = description
+            descriptionLabel.isHidden = false
+        } else {
+            descriptionLabel.text = "Sem descrição disponível"
+            descriptionLabel.textColor = .secondaryLabel
+        }
+        
+//        if let website = exchange.urls.website[0] {
+            websiteLabel.text = exchange.urls.website[0]
+            websiteLabel.isHidden = false
+//        } else {
+//            websiteLabel.isHidden = true
+//        }
+        
+        if let makerFee = exchange.makerFee {
+            makerFeeLabel.text = "Maker Fee: \(String(format: "%.4f", makerFee))%"
+        } else {
+            makerFeeLabel.text = "Maker Fee: N/A"
+        }
+        
+        if let takerFee = exchange.takerFee {
+            takerFeeLabel.text = "Taker Fee: \(String(format: "%.4f", takerFee))%"
+        } else {
+            takerFeeLabel.text = "Taker Fee: N/A"
+        }
+
+        dateLaunchedLabel.text = exchange.dateLaunched.toBrazilianDateText()
+        loadLogo(from: exchange.logo)
+    }
+    
+    private func loadLogo(from urlString: String?) {
+        guard let urlString = urlString,
+              let url = URL(string: urlString) else {
+            logoImageView.image = UIImage(systemName: "photo")
+            logoImageView.tintColor = .secondaryLabel
+            return
+        }
+        
+        URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
+            guard let self = self,
+                  let data = data,
+                  let image = UIImage(data: data) else {
+                DispatchQueue.main.async {
+                    self?.logoImageView.image = UIImage(systemName: "photo")
+                    self?.logoImageView.tintColor = .secondaryLabel
+                }
+                return
+            }
+            
+            DispatchQueue.main.async {
+                self.logoImageView.image = image
+            }
+        }.resume()
+    }
+    
+    private func updateTableViewHeight() {
+        let height = CGFloat(viewModel.assets.count * 60)
+        tableViewHeightConstraint?.constant = height
+        view.layoutIfNeeded()
+    }
+    
+    private func showLoading(_ show: Bool) {
+        loadingView.isHidden = !show
+        scrollView.isHidden = show
+    }
+    
+    private func showError(_ error: Error) {
+        let alert = UIAlertController(
+            title: "Erro",
+            message: error.localizedDescription,
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
+    }
+    
+    @objc private func websiteTapped() {
+//        guard let website = viewModel.exchange.website,
+//              let url = URL(string: website) else { return }
+//        UIApplication.shared.open(url)
+    }
+}
+
+extension ExchangeDetailViewController: CodeView {
+    func render() {
+        title = viewModel.exchange.name
+        view.backgroundColor = .systemBackground
+    }
+    
+    func buildViewHierarchy() {
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)
         contentView.addSubview(logoImageView)
@@ -168,7 +281,9 @@ class ExchangeDetailViewController: UIViewController {
         
         feesStackView.addArrangedSubview(makerFeeLabel)
         feesStackView.addArrangedSubview(takerFeeLabel)
-        
+    }
+    
+    func setupConstraints() {
         NSLayoutConstraint.activate([
             scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -227,139 +342,15 @@ class ExchangeDetailViewController: UIViewController {
         
         tableViewHeightConstraint = tableView.heightAnchor.constraint(equalToConstant: 0)
         tableViewHeightConstraint?.isActive = true
-
+    }
+    
+    func configureAccessibility() {
         
+    }
+    
+    func setupAdditionalConfiguration() {
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(websiteTapped))
         websiteLabel.addGestureRecognizer(tapGesture)
-    }
-    
-    private func setupBindings() {
-        viewModel.onAssetsUpdated = { [weak self] in
-            DispatchQueue.main.async {
-                self?.tableView.reloadData()
-                self?.updateTableViewHeight()
-            }
-        }
-        
-        viewModel.onLoadingChanged = { [weak self] isLoading in
-            DispatchQueue.main.async {
-                self?.showLoading(isLoading)
-            }
-        }
-        
-        viewModel.onError = { [weak self] error in
-            DispatchQueue.main.async {
-                self?.showError(error)
-            }
-        }
-    }
-    
-    private func configureExchangeDetails() {
-        let exchange = viewModel.exchange
-        
-        nameLabel.text = exchange.name
-        idLabel.text = "ID: \(exchange.id)"
-        
-        if let description = exchange.description, !description.isEmpty {
-            descriptionLabel.text = description
-            descriptionLabel.isHidden = false
-        } else {
-            descriptionLabel.text = "Sem descrição disponível"
-            descriptionLabel.textColor = .secondaryLabel
-        }
-        
-        if let website = exchange.website {
-            websiteLabel.text = website
-            websiteLabel.isHidden = false
-        } else {
-            websiteLabel.isHidden = true
-        }
-        
-        if let makerFee = exchange.makerFee {
-            makerFeeLabel.text = "Maker Fee: \(String(format: "%.4f", makerFee))%"
-        } else {
-            makerFeeLabel.text = "Maker Fee: N/A"
-        }
-        
-        if let takerFee = exchange.takerFee {
-            takerFeeLabel.text = "Taker Fee: \(String(format: "%.4f", takerFee))%"
-        } else {
-            takerFeeLabel.text = "Taker Fee: N/A"
-        }
-        
-        if let dateLaunched = exchange.dateLaunched {
-            dateLaunchedLabel.text = "Lançado em: \(formatDate(dateLaunched))"
-        } else {
-            dateLaunchedLabel.text = "Data de lançamento: N/A"
-        }
-        
-        loadLogo(from: exchange.logo)
-    }
-    
-    private func loadLogo(from urlString: String?) {
-        guard let urlString = urlString,
-              let url = URL(string: urlString) else {
-            logoImageView.image = UIImage(systemName: "photo")
-            logoImageView.tintColor = .secondaryLabel
-            return
-        }
-        
-        URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
-            guard let self = self,
-                  let data = data,
-                  let image = UIImage(data: data) else {
-                DispatchQueue.main.async {
-                    self?.logoImageView.image = UIImage(systemName: "photo")
-                    self?.logoImageView.tintColor = .secondaryLabel
-                }
-                return
-            }
-            
-            DispatchQueue.main.async {
-                self.logoImageView.image = image
-            }
-        }.resume()
-    }
-    
-    private func formatDate(_ dateString: String) -> String {
-        let inputFormatter = DateFormatter()
-        inputFormatter.dateFormat = "yyyy-MM-dd"
-        
-        if let date = inputFormatter.date(from: dateString) {
-            let outputFormatter = DateFormatter()
-            outputFormatter.dateFormat = "dd/MM/yyyy"
-            outputFormatter.locale = Locale(identifier: "pt_BR")
-            return outputFormatter.string(from: date)
-        }
-        
-        return dateString
-    }
-    
-    private func updateTableViewHeight() {
-        let height = CGFloat(viewModel.assets.count * 60)
-        tableViewHeightConstraint?.constant = height
-        view.layoutIfNeeded()
-    }
-    
-    private func showLoading(_ show: Bool) {
-        loadingView.isHidden = !show
-        scrollView.isHidden = show
-    }
-    
-    private func showError(_ error: Error) {
-        let alert = UIAlertController(
-            title: "Erro",
-            message: error.localizedDescription,
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
-        present(alert, animated: true)
-    }
-    
-    @objc private func websiteTapped() {
-        guard let website = viewModel.exchange.website,
-              let url = URL(string: website) else { return }
-        UIApplication.shared.open(url)
     }
 }
 

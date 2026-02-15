@@ -9,7 +9,7 @@ import Foundation
 
 protocol ExchangeDetailViewModelProtocol: AnyObject {
     var exchange: ExchangeDetail { get }
-    var assets: [Asset] { get }
+    var assets: [ExchangeAsset] { get }
     var isLoading: Bool { get }
     var onAssetsUpdated: (() -> Void)? { get set }
     var onLoadingChanged: ((Bool) -> Void)? { get set }
@@ -21,7 +21,7 @@ protocol ExchangeDetailViewModelProtocol: AnyObject {
 class ExchangeDetailViewModel: ExchangeDetailViewModelProtocol {
     let exchange: ExchangeDetail
     private let service: HomeServiceProtocol
-    private(set) var assets: [Asset] = []
+    private(set) var assets: [ExchangeAsset] = []
     private(set) var isLoading: Bool = false
     
     var onAssetsUpdated: (() -> Void)?
@@ -48,7 +48,7 @@ class ExchangeDetailViewModel: ExchangeDetailViewModelProtocol {
                 
                 switch result {
                 case .success(let response):
-                    self.assets = response.data.assets
+                    self.assets = response.data
                     self.onAssetsUpdated?()
                     
                 case .failure(let error):

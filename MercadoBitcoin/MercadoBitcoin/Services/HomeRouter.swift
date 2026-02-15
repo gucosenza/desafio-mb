@@ -17,15 +17,16 @@ internal enum HomeRouter: RouterProtocol {
     }
 
     var endpoint: String {
+        let path = "https://pro-api.coinmarketcap.com"
         switch self {
         case .exchangeList(_, _):
-            return "https://pro-api.coinmarketcap.com/v1/exchange/map"
+            return "\(path)/v1/exchange/map"
             
         case .exchangeDetails(_):
-            return "https://pro-api.coinmarketcap.com/v1/exchange/info"
+            return "\(path)/v1/exchange/info"
             
         case .exchangeAssets(_):
-            return "https://pro-api.coinmarketcap.com/v1/exchange/assets"
+            return "\(path)/v1/exchange/assets"
         }
     }
 

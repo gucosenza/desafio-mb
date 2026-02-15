@@ -1,18 +1,18 @@
 /*** < Home > ***/
-home.title = "Corretoras";
+home.title = "Exchanges";
 home.cell.volume = "Volume: %@";
 home.cell.volume.zero = "$0";
 home.cell.volume.empty = "Volume: N/A";
-
 home.cell.date = "Lançado em: %@";
 home.cell.date.empty = "Data de lançamento: N/A";
-
 home.tryAgain = "Tentar novamente";
 home.alert.error = "Erro";
 home.alert.ok = "OK";
 
 /*** < Detail > ***/
-
+detail.title = "";
+detail.id = "ID: %@";
+detail.coin.title = "Moedas";
 
 /*** < Loading > ***/
 loading.home = "Carregando corretoras...";

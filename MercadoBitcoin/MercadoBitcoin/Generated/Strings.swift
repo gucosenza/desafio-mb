@@ -10,9 +10,21 @@ import Foundation
 // swiftlint:disable explicit_type_interface function_parameter_count identifier_name line_length
 // swiftlint:disable nesting type_body_length type_name vertical_whitespace_opening_braces
 internal enum MBLocalizable {
+  internal enum Detail {
+    /// ID: %@
+    internal static func id(_ p1: Any) -> String {
+      return MBLocalizable.tr("Localizable", "detail.id", String(describing: p1), fallback: "ID: %@")
+    }
+    /// 
+    internal static let title = MBLocalizable.tr("Localizable", "detail.title", fallback: "")
+    internal enum Coin {
+      /// Moedas
+      internal static let title = MBLocalizable.tr("Localizable", "detail.coin.title", fallback: "Moedas")
+    }
+  }
   internal enum Home {
-    /// Corretoras
-    internal static let title = MBLocalizable.tr("Localizable", "home.title", fallback: "Corretoras")
+    /// Exchanges
+    internal static let title = MBLocalizable.tr("Localizable", "home.title", fallback: "Exchanges")
     /// Tentar novamente
     internal static let tryAgain = MBLocalizable.tr("Localizable", "home.tryAgain", fallback: "Tentar novamente")
     internal enum Alert {
