@@ -10,6 +10,12 @@ import Foundation
 // swiftlint:disable explicit_type_interface function_parameter_count identifier_name line_length
 // swiftlint:disable nesting type_body_length type_name vertical_whitespace_opening_braces
 internal enum MBLocalizable {
+  internal enum Alert {
+    /// Erro
+    internal static let error = MBLocalizable.tr("Localizable", "alert.error", fallback: "Erro")
+    /// OK
+    internal static let ok = MBLocalizable.tr("Localizable", "alert.ok", fallback: "OK")
+  }
   internal enum Detail {
     /// ID: %@
     internal static func id(_ p1: Any) -> String {
@@ -20,6 +26,30 @@ internal enum MBLocalizable {
     internal enum Coin {
       /// Moedas
       internal static let title = MBLocalizable.tr("Localizable", "detail.coin.title", fallback: "Moedas")
+      internal enum List {
+        /// Nenhuma moeda encontrada
+        internal static let empty = MBLocalizable.tr("Localizable", "detail.coin.list.empty", fallback: "Nenhuma moeda encontrada")
+      }
+    }
+    internal enum Description {
+      /// Sem descrição disponível
+      internal static let empty = MBLocalizable.tr("Localizable", "detail.description.empty", fallback: "Sem descrição disponível")
+    }
+    internal enum Maker {
+      /// Maker Fee: N/A
+      internal static let empty = MBLocalizable.tr("Localizable", "detail.maker.empty", fallback: "Maker Fee: N/A")
+      /// Maker Fee: %@%%
+      internal static func value(_ p1: Any) -> String {
+        return MBLocalizable.tr("Localizable", "detail.maker.value", String(describing: p1), fallback: "Maker Fee: %@%%")
+      }
+    }
+    internal enum Taker {
+      /// Taker Fee: N/A
+      internal static let empty = MBLocalizable.tr("Localizable", "detail.taker.empty", fallback: "Taker Fee: N/A")
+      /// Taker Fee: %@%%
+      internal static func value(_ p1: Any) -> String {
+        return MBLocalizable.tr("Localizable", "detail.taker.value", String(describing: p1), fallback: "Taker Fee: %@%%")
+      }
     }
   }
   internal enum Home {
@@ -27,12 +57,6 @@ internal enum MBLocalizable {
     internal static let title = MBLocalizable.tr("Localizable", "home.title", fallback: "Exchanges")
     /// Tentar novamente
     internal static let tryAgain = MBLocalizable.tr("Localizable", "home.tryAgain", fallback: "Tentar novamente")
-    internal enum Alert {
-      /// Erro
-      internal static let error = MBLocalizable.tr("Localizable", "home.alert.error", fallback: "Erro")
-      /// OK
-      internal static let ok = MBLocalizable.tr("Localizable", "home.alert.ok", fallback: "OK")
-    }
     internal enum Cell {
       /// Lançado em: %@
       internal static func date(_ p1: Any) -> String {

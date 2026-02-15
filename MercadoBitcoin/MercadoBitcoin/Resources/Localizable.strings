@@ -6,14 +6,22 @@ home.cell.volume.empty = "Volume: N/A";
 home.cell.date = "Lançado em: %@";
 home.cell.date.empty = "Data de lançamento: N/A";
 home.tryAgain = "Tentar novamente";
-home.alert.error = "Erro";
-home.alert.ok = "OK";
 
 /*** < Detail > ***/
 detail.title = "";
 detail.id = "ID: %@";
 detail.coin.title = "Moedas";
+detail.coin.list.empty = "Nenhuma moeda encontrada";
+detail.maker.value = "Maker Fee: %@%%";
+detail.maker.empty = "Maker Fee: N/A";
+detail.taker.value = "Taker Fee: %@%%";
+detail.taker.empty = "Taker Fee: N/A";
+detail.description.empty = "Sem descrição disponível";
 
 /*** < Loading > ***/
 loading.home = "Carregando corretoras...";
 loading.detail = "Carregando moedas...";
+
+/*** < Alert > ***/
+alert.error = "Erro";
+alert.ok = "OK";

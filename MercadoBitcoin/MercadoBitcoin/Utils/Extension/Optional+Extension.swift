@@ -1,5 +1,5 @@
 //
-//  Optional.swift
+//  Optional+Extension.swift
 //  MercadoBitcoin
 //
 //  Created by Gustavo Evangelista on 14/02/26.
@@ -23,6 +23,26 @@ extension Optional where Wrapped == Double {
         }
         
         return MBLocalizable.Home.Cell.volume(value.toUSDString())
+    }
+    
+    func toMakerFeeText(
+        emptyText: String = MBLocalizable.Detail.Maker.empty
+    ) -> String {
+        guard let value = self else {
+            return emptyText
+        }
+        
+        return MBLocalizable.Detail.Maker.value(String(format: "%.4f", value))
+    }
+    
+    func toTakerFeeText(
+        emptyText: String = MBLocalizable.Detail.Taker.empty
+    ) -> String {
+        guard let value = self else {
+            return emptyText
+        }
+        
+        return MBLocalizable.Detail.Taker.value(String(format: "%.4f", value))
     }
 }
 

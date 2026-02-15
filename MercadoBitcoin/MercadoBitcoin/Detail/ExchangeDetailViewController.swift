@@ -152,6 +152,7 @@ class ExchangeDetailViewController: UIViewController {
         viewModel.onAssetsUpdated = { [weak self] in
             DispatchQueue.main.async {
                 self?.tableView.reloadData()
+                self?.updateEmptyState()
                 self?.updateTableViewHeight()
             }
         }
@@ -179,29 +180,19 @@ class ExchangeDetailViewController: UIViewController {
             descriptionLabel.text = description
             descriptionLabel.isHidden = false
         } else {
-            descriptionLabel.text = "Sem descrição disponível"
+            descriptionLabel.text = MBLocalizable.Detail.Description.empty
             descriptionLabel.textColor = .secondaryLabel
         }
         
-//        if let website = exchange.urls.website[0] {
+        if !exchange.urls.website.isEmpty {
             websiteLabel.text = exchange.urls.website[0]
             websiteLabel.isHidden = false
-//        } else {
-//            websiteLabel.isHidden = true
-//        }
-        
-        if let makerFee = exchange.makerFee {
-            makerFeeLabel.text = "Maker Fee: \(String(format: "%.4f", makerFee))%"
         } else {
-            makerFeeLabel.text = "Maker Fee: N/A"
-        }
-        
-        if let takerFee = exchange.takerFee {
-            takerFeeLabel.text = "Taker Fee: \(String(format: "%.4f", takerFee))%"
-        } else {
-            takerFeeLabel.text = "Taker Fee: N/A"
+            websiteLabel.isHidden = true
         }
 
+        makerFeeLabel.text = exchange.makerFee.toMakerFeeText()
+        takerFeeLabel.text = exchange.takerFee.toTakerFeeText()
         dateLaunchedLabel.text = exchange.dateLaunched.toBrazilianDateText()
         loadLogo(from: exchange.logo)
     }
@@ -232,7 +223,7 @@ class ExchangeDetailViewController: UIViewController {
     }
     
     private func updateTableViewHeight() {
-        let height = CGFloat(viewModel.assets.count * 60)
+        let height = viewModel.assets.isEmpty ? 60 : CGFloat(viewModel.assets.count * 60)
         tableViewHeightConstraint?.constant = height
         view.layoutIfNeeded()
     }
@@ -242,20 +233,25 @@ class ExchangeDetailViewController: UIViewController {
         scrollView.isHidden = show
     }
     
-    private func showError(_ error: Error) {
-        let alert = UIAlertController(
-            title: "Erro",
-            message: error.localizedDescription,
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
-        present(alert, animated: true)
+    @objc private func websiteTapped() {
+        let website = viewModel.exchange.urls.website[0]
+        guard let url = URL(string: website) else { return }
+        UIApplication.shared.open(url)
     }
     
-    @objc private func websiteTapped() {
-//        guard let website = viewModel.exchange.website,
-//              let url = URL(string: website) else { return }
-//        UIApplication.shared.open(url)
+    private func updateEmptyState() {
+        if viewModel.assets.isEmpty {
+            let label = UILabel()
+            label.text = MBLocalizable.Detail.Coin.List.empty
+            label.textAlignment = .center
+            label.textColor = .black
+            label.font = .systemFont(ofSize: 16, weight: .medium)
+            label.numberOfLines = 0
+            
+            tableView.backgroundView = label
+        } else {
+            tableView.backgroundView = nil
+        }
     }
 }
 

@@ -11,7 +11,7 @@ class HomeViewController: UIViewController {
     
     // MARK: - Properties
     private let viewModel: HomeViewModelProtocol
-    private weak var coordinator: HomeCoordinator?
+    weak var delegate: MainCoordinatorDelegate?
     
     // MARK: - UI Components
     private lazy var tableView: UITableView = {
@@ -48,9 +48,8 @@ class HomeViewController: UIViewController {
     private var loadingView = LoadingView(.home)
     
     // MARK: - Initialization
-    init(viewModel: HomeViewModelProtocol, coordinator: HomeCoordinator) {
+    init(viewModel: HomeViewModelProtocol) {
         self.viewModel = viewModel
-        self.coordinator = coordinator
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -99,19 +98,6 @@ class HomeViewController: UIViewController {
         } else {
             tableView.tableFooterView = nil
         }
-    }
-    
-    private func showError(_ error: Error) {
-        let alert = UIAlertController(
-            title: MBLocalizable.Home.Alert.error,
-            message: error.localizedDescription,
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: MBLocalizable.Home.tryAgain, style: .default) { [weak self] _ in
-            self?.viewModel.loadInitialData()
-        })
-        alert.addAction(UIAlertAction(title: MBLocalizable.Home.Alert.ok, style: .cancel))
-        present(alert, animated: true)
     }
 }
 
@@ -167,6 +153,6 @@ extension HomeViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         let exchange = viewModel.exchanges[indexPath.row]
-        coordinator?.showExchangeDetail(exchange: exchange)
+        self.delegate?.navigation(action: .details(exchange: exchange))
     }
 }
