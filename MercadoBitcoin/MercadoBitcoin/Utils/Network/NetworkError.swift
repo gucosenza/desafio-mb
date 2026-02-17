@@ -5,9 +5,9 @@
 //  Created by Gustavo Evangelista on 17/02/26.
 //
 
-import Foundation
+import UIKit
 
-public enum NetworkError: Error {
+public enum NetworkError: Error, Equatable {
     case noInternetConnection
     case invalidURL
     case invalidQueryParamsURL
@@ -17,4 +17,3 @@ public enum NetworkError: Error {
     case decoding
     case genericError
 }
-

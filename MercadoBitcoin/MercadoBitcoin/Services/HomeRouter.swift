@@ -20,7 +20,7 @@ internal enum HomeRouter: RouterProtocol {
         let path = "https://pro-api.coinmarketcap.com"
         switch self {
         case .exchangeList:
-            return "\(path)/v1/exchange/map"
+            return "\(path)/v1/exchange/map1"
 
         case .exchangeDetails:
             return "\(path)/v1/exchange/info"

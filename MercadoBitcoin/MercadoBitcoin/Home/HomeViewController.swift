@@ -45,6 +45,14 @@ class HomeViewController: UIViewController {
     }()
 
     private var loadingView = LoadingView(.home)
+    
+    private lazy var errorView: ErrorView = {
+        let view = ErrorView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.isHidden = true
+        return view
+    }()
+
 
     // MARK: - Initialization
     init(viewModel: HomeViewModelProtocol) {
@@ -99,6 +107,20 @@ class HomeViewController: UIViewController {
             tableView.tableFooterView = nil
         }
     }
+    
+    private func showError(_ error: NetworkError) {
+        loadingView.isHidden = true
+        tableView.isHidden = true
+
+        errorView.configure(with: error)
+        errorView.isHidden = false
+
+        errorView.onRetry = { [weak self] in
+            self?.errorView.isHidden = true
+            self?.tableView.isHidden = false
+            self?.viewModel.loadInitialData()
+        }
+    }
 }
 
 extension HomeViewController: CodeView {
@@ -110,6 +132,7 @@ extension HomeViewController: CodeView {
     func buildViewHierarchy() {
         view.addSubview(tableView)
         view.addSubview(loadingView)
+        view.addSubview(errorView)
     }
 
     func setupConstraints() {
@@ -122,7 +145,12 @@ extension HomeViewController: CodeView {
             loadingView.topAnchor.constraint(equalTo: view.topAnchor),
             loadingView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             loadingView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            loadingView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+            loadingView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            
+            errorView.topAnchor.constraint(equalTo: view.topAnchor),
+            errorView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            errorView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            errorView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
     }
 

@@ -5,10 +5,8 @@ home.cell.volume.zero = "$0";
 home.cell.volume.empty = "Volume: N/A";
 home.cell.date = "Lançado em: %@";
 home.cell.date.empty = "Data de lançamento: N/A";
-home.tryAgain = "Tentar novamente";
 
 /*** < Detail > ***/
-detail.title = "";
 detail.id = "ID: %@";
 detail.coin.title = "Moedas";
 detail.coin.list.empty = "Nenhuma moeda encontrada";
@@ -22,6 +20,7 @@ detail.description.empty = "Sem descrição disponível";
 loading.home = "Carregando corretoras...";
 loading.detail = "Carregando moedas...";
 
-/*** < Alert > ***/
-alert.error = "Erro";
-alert.ok = "OK";
+/*** < ErrorScreen > ***/
+error.tryAgain = "Tentar novamente";
+error.conection = "Sem conexão de internet";
+error.generic = "Não foi possível carregar os dados";

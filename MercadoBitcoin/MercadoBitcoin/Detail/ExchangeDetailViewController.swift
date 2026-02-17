@@ -151,7 +151,7 @@ class ExchangeDetailViewController: UIViewController {
         viewModel.onAssetsUpdated = { [weak self] in
             DispatchQueue.main.async {
                 self?.tableView.reloadData()
-                self?.updateEmptyState()
+                self?.updateEmptyState(MBLocalizable.Detail.Coin.List.empty)
                 self?.updateTableViewHeight()
             }
         }
@@ -164,7 +164,8 @@ class ExchangeDetailViewController: UIViewController {
 
         viewModel.onError = { [weak self] error in
             DispatchQueue.main.async {
-                self?.showError(error)
+                self?.updateEmptyState("Erro ao carregar moedas")
+                self?.updateTableViewHeight()
             }
         }
     }
@@ -238,10 +239,10 @@ class ExchangeDetailViewController: UIViewController {
         UIApplication.shared.open(url)
     }
 
-    private func updateEmptyState() {
+    private func updateEmptyState(_ text: String) {
         if viewModel.assets.isEmpty {
             let label = UILabel()
-            label.text = MBLocalizable.Detail.Coin.List.empty
+            label.text = text
             label.textAlignment = .center
             label.textColor = .black
             label.font = .systemFont(ofSize: 16, weight: .medium)
