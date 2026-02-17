@@ -111,7 +111,7 @@ class ExchangeTableViewCell: UITableViewCell {
 extension ExchangeTableViewCell: CodeView {
     internal func render() {
         backgroundColor = .clear
-        selectionStyle = .none
+        selectionStyle = .default
     }
 
     internal func buildViewHierarchy() {
@@ -149,5 +149,11 @@ extension ExchangeTableViewCell: CodeView {
         ])
     }
 
-    internal func configureAccessibility() {}
+    internal func configureAccessibility() {
+        isAccessibilityElement = true
+        accessibilityTraits = [.button]
+        containerView.isAccessibilityElement = false
+        logoImageView.isAccessibilityElement = false
+        accessibilityElements = [nameLabel, volumeLabel, dateLaunchedLabel]
+    }
 }

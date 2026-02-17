@@ -362,7 +362,15 @@ extension ExchangeDetailViewController: CodeView {
         tableViewHeightConstraint?.isActive = true
     }
 
-    func configureAccessibility() { }
+    func configureAccessibility() {
+        scrollView.isAccessibilityElement = false
+        contentView.isAccessibilityElement = false
+        logoImageView.isAccessibilityElement = false
+        tableView.isAccessibilityElement = false
+        loadingView.isAccessibilityElement = false
+        
+        assetsTitleLabel.accessibilityTraits = .header
+    }
 
     func setupAdditionalConfiguration() { }
 }

@@ -154,7 +154,12 @@ extension HomeViewController: CodeView {
         ])
     }
 
-    func configureAccessibility() {}
+    func configureAccessibility() {
+        self.isAccessibilityElement = false
+        tableView.isAccessibilityElement = false
+        errorView.isAccessibilityElement = false
+        loadingView.isAccessibilityElement = false
+    }
 }
 
 // MARK: - UITableViewDataSource
