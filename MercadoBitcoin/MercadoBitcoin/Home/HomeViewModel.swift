@@ -18,7 +18,7 @@ protocol HomeViewModelProtocol: AnyObject {
     var hasMoreData: Bool { get }
     var onExchangesUpdated: (() -> Void)? { get set }
     var onLoadingChanged: ((LoadingState) -> Void)? { get set }
-    var onError: ((Error) -> Void)? { get set }
+    var onError: ((NetworkError) -> Void)? { get set }
 
     func loadInitialData()
     func loadMoreExchanges()
@@ -34,7 +34,7 @@ class HomeViewModel: HomeViewModelProtocol {
 
     var onExchangesUpdated: (() -> Void)?
     var onLoadingChanged: ((LoadingState) -> Void)?
-    var onError: ((Error) -> Void)?
+    var onError: ((NetworkError) -> Void)?
 
     init(service: HomeServiceProtocol) {
         self.service = service

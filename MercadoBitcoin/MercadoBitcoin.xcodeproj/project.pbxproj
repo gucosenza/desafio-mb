@@ -37,6 +37,10 @@
 		396BD5AE2F411DD500896CD7 /* Double+Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5AD2F411DD500896CD7 /* Double+Currency.swift */; };
 		396BD5B02F4120CB00896CD7 /* Optional+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5AF2F4120CB00896CD7 /* Optional+Extension.swift */; };
 		396BD5B22F4152C200896CD7 /* UiViewController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5B12F4152C200896CD7 /* UiViewController+Extension.swift */; };
+		396BD5B92F449AFF00896CD7 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5B82F449AFF00896CD7 /* NetworkMonitor.swift */; };
+		396BD5BB2F449E9E00896CD7 /* HTTPMethod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5BA2F449E9E00896CD7 /* HTTPMethod.swift */; };
+		396BD5BD2F449EB200896CD7 /* RouterProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5BC2F449EB200896CD7 /* RouterProtocol.swift */; };
+		396BD5BF2F449EDC00896CD7 /* NetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5BE2F449EDC00896CD7 /* NetworkError.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -91,6 +95,10 @@
 		396BD5AD2F411DD500896CD7 /* Double+Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Double+Currency.swift"; sourceTree = "<group>"; };
 		396BD5AF2F4120CB00896CD7 /* Optional+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Optional+Extension.swift"; sourceTree = "<group>"; };
 		396BD5B12F4152C200896CD7 /* UiViewController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UiViewController+Extension.swift"; sourceTree = "<group>"; };
+		396BD5B82F449AFF00896CD7 /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
+		396BD5BA2F449E9E00896CD7 /* HTTPMethod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPMethod.swift; sourceTree = "<group>"; };
+		396BD5BC2F449EB200896CD7 /* RouterProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouterProtocol.swift; sourceTree = "<group>"; };
+		396BD5BE2F449EDC00896CD7 /* NetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkError.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -175,9 +183,9 @@
 		396BD5792F3E87BD00896CD7 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
+				396BD5B72F449AF000896CD7 /* Network */,
 				396BD5B62F41720500896CD7 /* View */,
 				396BD5B52F4171E800896CD7 /* Extension */,
-				396BD5772F3E879E00896CD7 /* Network.swift */,
 				396BD57A2F3E87F900896CD7 /* CodeView.swift */,
 			);
 			path = Utils;
@@ -276,6 +284,18 @@
 				396BD5A72F3FE88900896CD7 /* LoadingView.swift */,
 			);
 			path = View;
+			sourceTree = "<group>";
+		};
+		396BD5B72F449AF000896CD7 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				396BD5772F3E879E00896CD7 /* Network.swift */,
+				396BD5B82F449AFF00896CD7 /* NetworkMonitor.swift */,
+				396BD5BA2F449E9E00896CD7 /* HTTPMethod.swift */,
+				396BD5BC2F449EB200896CD7 /* RouterProtocol.swift */,
+				396BD5BE2F449EDC00896CD7 /* NetworkError.swift */,
+			);
+			path = Network;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -410,6 +430,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				396BD5922F3FA59B00896CD7 /* ExchangeAssetsResponse.swift in Sources */,
+				396BD5BF2F449EDC00896CD7 /* NetworkError.swift in Sources */,
 				396BD5902F3F9ED700896CD7 /* ExchangeTableViewCell.swift in Sources */,
 				396BD5B22F4152C200896CD7 /* UiViewController+Extension.swift in Sources */,
 				396BD5A62F3FCC8F00896CD7 /* Strings.swift in Sources */,
@@ -418,9 +439,12 @@
 				396BD5A82F3FE88900896CD7 /* LoadingView.swift in Sources */,
 				396BD58B2F3F9DF800896CD7 /* Status.swift in Sources */,
 				396BD5962F3FA71700896CD7 /* ExchangeDetailViewModel.swift in Sources */,
+				396BD5BD2F449EB200896CD7 /* RouterProtocol.swift in Sources */,
 				396BD5AE2F411DD500896CD7 /* Double+Currency.swift in Sources */,
+				396BD5BB2F449E9E00896CD7 /* HTTPMethod.swift in Sources */,
 				396BD5A12F3FA81200896CD7 /* Coordinator.swift in Sources */,
 				396BD5822F3ED42600896CD7 /* HomeRouter.swift in Sources */,
+				396BD5B92F449AFF00896CD7 /* NetworkMonitor.swift in Sources */,
 				396BD5AC2F411CC300896CD7 /* String+Date.swift .swift in Sources */,
 				396BD5482F3E5CD500896CD7 /* AppDelegate.swift in Sources */,
 				396BD58E2F3F9E5C00896CD7 /* HomeViewController.swift in Sources */,

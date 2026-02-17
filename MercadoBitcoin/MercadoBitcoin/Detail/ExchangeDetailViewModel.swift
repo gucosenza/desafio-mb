@@ -13,7 +13,7 @@ protocol ExchangeDetailViewModelProtocol: AnyObject {
     var isLoading: Bool { get }
     var onAssetsUpdated: (() -> Void)? { get set }
     var onLoadingChanged: ((Bool) -> Void)? { get set }
-    var onError: ((Error) -> Void)? { get set }
+    var onError: ((NetworkError) -> Void)? { get set }
 
     func loadAssets()
 }
@@ -26,7 +26,7 @@ class ExchangeDetailViewModel: ExchangeDetailViewModelProtocol {
 
     var onAssetsUpdated: (() -> Void)?
     var onLoadingChanged: ((Bool) -> Void)?
-    var onError: ((Error) -> Void)?
+    var onError: ((NetworkError) -> Void)?
 
     init(exchange: ExchangeDetail, service: HomeServiceProtocol) {
         self.exchange = exchange

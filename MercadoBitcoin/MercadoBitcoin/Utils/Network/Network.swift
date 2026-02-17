@@ -7,48 +7,21 @@
 
 import UIKit
 
-public class Response {
-    public var response: URLResponse?
-    public var data: Data?
-    public var error: Error?
-
-    public init(response: URLResponse? = nil, data: Data? = nil, error: Error? = nil) {
-        self.response = response
-        self.data = data
-        self.error = error
-    }
-}
-
-public enum HTTPMethod: String {
-    case POST
-    case GET
-    case PUT
-    case PATCH
-    case DELETE
-    case OPTIONS
-    case HEAD
-    case TRACE
-    case CONNECT
-}
-
-public protocol RouterProtocol {
-    var endpoint: String { get }
-    var method: HTTPMethod { get }
-    var headers: [String: String]? { get }
-    var body: Data? { get }
-    var timeoutInterval: TimeInterval? { get }
-    var additionalInfo: [String: Any]? { get }
-    var queryString: [String: Any]? { get }
-}
+public typealias NetworkResult<T> = Result<T, NetworkError>
 
 public protocol RequestProvider {
-    func make(request: RouterProtocol, completion: @escaping (Response) -> Void)
+    func make(request: RouterProtocol, completion: @escaping (NetworkResult<Data>) -> Void)
 }
 
 public class NetworkRequest: RequestProvider {
-    public func make(request: RouterProtocol, completion: @escaping (Response) -> Void) {
+    public func make(request: RouterProtocol, completion: @escaping (NetworkResult<Data>) -> Void) {
+        if validateConnection() != nil {
+            completion(.failure(.noInternetConnection))
+            return
+        }
+
         guard var components = URLComponents(string: request.endpoint) else {
-            completion(Response(error: networkError("Invalid URL")))
+            completion(.failure(.invalidURL))
             return
         }
 
@@ -60,13 +33,13 @@ public class NetworkRequest: RequestProvider {
         }
 
         guard let url = components.url else {
-            completion(Response(error: networkError("Invalid URL with query parameters")))
+            completion(.failure(.invalidQueryParamsURL))
             return
         }
 
         var urlRequest = URLRequest(
             url: url,
-            timeoutInterval: request.timeoutInterval ?? 30.0
+            timeoutInterval: request.timeoutInterval ?? 10.0
         )
 
         urlRequest.httpMethod = request.method.rawValue
@@ -77,30 +50,35 @@ public class NetworkRequest: RequestProvider {
         }
 
         let task = URLSession.shared.dataTask(with: urlRequest) { data, response, error in
-            if let error {
-                completion(Response(error: error))
+            if let urlError = error as? URLError {
+                switch urlError.code {
+                case .notConnectedToInternet,
+                     .networkConnectionLost,
+                     .cannotFindHost,
+                     .cannotConnectToHost:
+                    completion(.failure(.noInternetConnection))
+                case .timedOut:
+                    completion(.failure(.genericError))
+                default:
+                    completion(.failure(.genericError))
+                }
                 return
             }
 
             guard let httpResponse = response as? HTTPURLResponse else {
-                completion(Response(error: self.networkError("Invalid response")))
+                completion(.failure(.invalidResponse))
                 return
             }
 
             guard let data else {
-                completion(Response(response: httpResponse,
-                                    error: self.networkError("Empty response data")))
+                completion(.failure(.emptyResponse))
                 return
             }
 
             if (200...299).contains(httpResponse.statusCode) {
-                completion(Response(response: httpResponse, data: data))
+                completion(.success(data))
             } else {
-                completion(Response(
-                    response: httpResponse,
-                    error: self.networkError("HTTP Error: \(httpResponse.statusCode)",
-                                        code: httpResponse.statusCode)
-                ))
+                completion(.failure(.httpError(errorCode: httpResponse.statusCode)))
             }
         }
 
@@ -130,12 +108,9 @@ public class NetworkRequest: RequestProvider {
             return []
         }
     }
-
-    private func networkError(_ message: String, code: Int = -1) -> NSError {
-        NSError(
-            domain: "NetworkError",
-            code: code,
-            userInfo: [NSLocalizedDescriptionKey: message]
-        )
+    
+    private func validateConnection() -> NetworkError? {
+        return NetworkMonitor.shared.isConnected ? nil : .noInternetConnection
     }
+
 }
