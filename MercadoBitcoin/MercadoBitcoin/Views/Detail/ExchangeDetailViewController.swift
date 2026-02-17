@@ -61,15 +61,14 @@ class ExchangeDetailViewController: UIViewController {
         label.numberOfLines = 0
         return label
     }()
-
-    private lazy var websiteLabel: UILabel = {
-        let label = UILabel()
-        label.translatesAutoresizingMaskIntoConstraints = false
-        label.font = .systemFont(ofSize: 14, weight: .medium)
-        label.textColor = .systemBlue
-        label.numberOfLines = 0
-        label.isUserInteractionEnabled = true
-        return label
+    
+    private lazy var websiteStackView: UIStackView = {
+        let stackView = UIStackView()
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        stackView.axis = .vertical
+        stackView.distribution = .fillEqually
+        stackView.spacing = 10
+        return stackView
     }()
 
     private lazy var feesStackView: UIStackView = {
@@ -164,7 +163,7 @@ class ExchangeDetailViewController: UIViewController {
 
         viewModel.onError = { [weak self] error in
             DispatchQueue.main.async {
-                self?.updateEmptyState("Erro ao carregar moedas")
+                self?.updateEmptyState(MBLocalizable.Error.coins)
                 self?.updateTableViewHeight()
             }
         }
@@ -185,10 +184,10 @@ class ExchangeDetailViewController: UIViewController {
         }
 
         if !exchange.urls.website.isEmpty {
-            websiteLabel.text = exchange.urls.website[0]
-            websiteLabel.isHidden = false
+            createWebsiteStack(exchange.urls.website)
+            websiteStackView.isHidden = false
         } else {
-            websiteLabel.isHidden = true
+            websiteStackView.isHidden = true
         }
 
         makerFeeLabel.text = exchange.makerFee.toMakerFeeText()
@@ -196,10 +195,38 @@ class ExchangeDetailViewController: UIViewController {
         dateLaunchedLabel.text = exchange.dateLaunched.toBrazilianDateText()
         loadLogo(from: exchange.logo)
     }
+    
+    func createWebsiteStack(_ urls: [String]) {
+        urls.forEach { url in
+            let label = UILabel()
+            label.translatesAutoresizingMaskIntoConstraints = false
+            label.font = .systemFont(ofSize: 14, weight: .medium)
+            label.textColor = .systemBlue
+            label.numberOfLines = 0
+            label.isUserInteractionEnabled = true
+            label.text = url
+            
+            let tapGesture = UITapGestureRecognizer(target: self, action: #selector(websiteTapped(_:)))
+            label.addGestureRecognizer(tapGesture)
+            
+            websiteStackView.addArrangedSubview(label)
+        }
+    }
+    
+    @objc private func websiteTapped(_ gesture: UITapGestureRecognizer) {
+        guard
+            let label = gesture.view as? UILabel,
+            let urlString = label.text,
+            let url = URL(string: urlString)
+        else { return }
+
+        UIApplication.shared.open(url)
+    }
 
     private func loadLogo(from urlString: String?) {
         guard let urlString,
-              let url = URL(string: urlString) else {
+              let url = URL(string: urlString)
+        else {
             logoImageView.image = UIImage(systemName: "photo")
             logoImageView.tintColor = .secondaryLabel
             return
@@ -208,7 +235,8 @@ class ExchangeDetailViewController: UIViewController {
         URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
             guard let self,
                   let data,
-                  let image = UIImage(data: data) else {
+                  let image = UIImage(data: data)
+            else {
                 DispatchQueue.main.async {
                     self?.logoImageView.image = UIImage(systemName: "photo")
                     self?.logoImageView.tintColor = .secondaryLabel
@@ -231,12 +259,6 @@ class ExchangeDetailViewController: UIViewController {
     private func showLoading(_ show: Bool) {
         loadingView.isHidden = !show
         scrollView.isHidden = show
-    }
-
-    @objc private func websiteTapped() {
-        let website = viewModel.exchange.urls.website[0]
-        guard let url = URL(string: website) else { return }
-        UIApplication.shared.open(url)
     }
 
     private func updateEmptyState(_ text: String) {
@@ -268,7 +290,7 @@ extension ExchangeDetailViewController: CodeView {
         contentView.addSubview(nameLabel)
         contentView.addSubview(idLabel)
         contentView.addSubview(descriptionLabel)
-        contentView.addSubview(websiteLabel)
+        contentView.addSubview(websiteStackView)
         contentView.addSubview(feesStackView)
         contentView.addSubview(dateLaunchedLabel)
         contentView.addSubview(assetsTitleLabel)
@@ -309,11 +331,11 @@ extension ExchangeDetailViewController: CodeView {
             descriptionLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             descriptionLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
 
-            websiteLabel.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: 12),
-            websiteLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
-            websiteLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            websiteStackView.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: 12),
+            websiteStackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            websiteStackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
 
-            feesStackView.topAnchor.constraint(equalTo: websiteLabel.bottomAnchor, constant: 16),
+            feesStackView.topAnchor.constraint(equalTo: websiteStackView.bottomAnchor, constant: 16),
             feesStackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             feesStackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
 
@@ -340,13 +362,9 @@ extension ExchangeDetailViewController: CodeView {
         tableViewHeightConstraint?.isActive = true
     }
 
-    func configureAccessibility() {
-    }
+    func configureAccessibility() { }
 
-    func setupAdditionalConfiguration() {
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(websiteTapped))
-        websiteLabel.addGestureRecognizer(tapGesture)
-    }
+    func setupAdditionalConfiguration() { }
 }
 
 // MARK: - UITableViewDataSource

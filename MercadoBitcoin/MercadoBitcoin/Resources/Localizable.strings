@@ -24,3 +24,4 @@ loading.detail = "Carregando moedas...";
 error.tryAgain = "Tentar novamente";
 error.conection = "Sem conexão de internet";
 error.generic = "Não foi possível carregar os dados";
+error.coins = "Erro ao carregar moedas";

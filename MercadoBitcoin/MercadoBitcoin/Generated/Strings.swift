@@ -45,6 +45,8 @@ internal enum MBLocalizable {
     }
   }
   internal enum Error {
+    /// Erro ao carregar moedas
+    internal static let coins = MBLocalizable.tr("Localizable", "error.coins", fallback: "Erro ao carregar moedas")
     /// Sem conexão de internet
     internal static let conection = MBLocalizable.tr("Localizable", "error.conection", fallback: "Sem conexão de internet")
     /// Não foi possível carregar os dados
