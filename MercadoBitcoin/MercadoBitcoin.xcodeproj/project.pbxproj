@@ -151,16 +151,14 @@
 		396BD5462F3E5CD500896CD7 /* MercadoBitcoin */ = {
 			isa = PBXGroup;
 			children = (
+				39FB0FD72F44D71E009E304E /* Views */,
 				396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */,
-				396BD5C02F44B18400896CD7 /* ErrorView */,
 				396BD5A42F3FCB1800896CD7 /* Generated */,
 				396BD59B2F3FA81200896CD7 /* Coordinators */,
-				396BD58C2F3F9E3800896CD7 /* Home */,
 				396BD5852F3F9DAA00896CD7 /* Model */,
 				396BD5802F3ED41500896CD7 /* Services */,
 				396BD57F2F3E89A200896CD7 /* Resources */,
 				396BD57E2F3E898200896CD7 /* Supporting Files */,
-				396BD57D2F3E896200896CD7 /* Detail */,
 				396BD5792F3E87BD00896CD7 /* Utils */,
 				396BD5552F3E5CD600896CD7 /* Info.plist */,
 			);
@@ -307,6 +305,16 @@
 				396BD5C12F44B19300896CD7 /* ErrorView.swift */,
 			);
 			path = ErrorView;
+			sourceTree = "<group>";
+		};
+		39FB0FD72F44D71E009E304E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				396BD57D2F3E896200896CD7 /* Detail */,
+				396BD58C2F3F9E3800896CD7 /* Home */,
+				396BD5C02F44B18400896CD7 /* ErrorView */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
