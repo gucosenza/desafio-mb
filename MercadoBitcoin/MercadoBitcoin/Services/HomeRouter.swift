@@ -20,7 +20,7 @@ internal enum HomeRouter: RouterProtocol {
         let path = "https://pro-api.coinmarketcap.com"
         switch self {
         case .exchangeList:
-            return "\(path)/v1/exchange/map1"
+            return "\(path)/v1/exchange/map"
 
         case .exchangeDetails:
             return "\(path)/v1/exchange/info"
@@ -32,7 +32,7 @@ internal enum HomeRouter: RouterProtocol {
 
     var headers: [String: String]? {
         [
-            "X-CMC_PRO_API_KEY": "f64d7355458245a4be50f21056ac1d5f",
+            "X-CMC_PRO_API_KEY": APIConfig.coinMarketCapKey,
             "Accept": "application/json"
         ]
     }
@@ -68,5 +68,18 @@ internal enum HomeRouter: RouterProtocol {
                 "id": id
             ]
         }
+    }
+}
+
+enum APIConfig {
+    static var coinMarketCapKey: String {
+        guard let key = Bundle.main.object(
+            forInfoDictionaryKey: "CMC_API_KEY"
+        ) as? String,
+        !key.isEmpty,
+        key != "PUT_YOUR_KEY_HERE" else {
+            fatalError("⚠️ Configure CMC_API_KEY in Secrets.xcconfig")
+        }
+        return key
     }
 }

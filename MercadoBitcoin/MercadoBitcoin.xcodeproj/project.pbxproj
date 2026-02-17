@@ -41,6 +41,7 @@
 		396BD5BD2F449EB200896CD7 /* RouterProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5BC2F449EB200896CD7 /* RouterProtocol.swift */; };
 		396BD5BF2F449EDC00896CD7 /* NetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5BE2F449EDC00896CD7 /* NetworkError.swift */; };
 		396BD5C22F44B19300896CD7 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5C12F44B19300896CD7 /* ErrorView.swift */; };
+		396BD5C82F44BB0D00896CD7 /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -99,6 +100,7 @@
 		396BD5BC2F449EB200896CD7 /* RouterProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouterProtocol.swift; sourceTree = "<group>"; };
 		396BD5BE2F449EDC00896CD7 /* NetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkError.swift; sourceTree = "<group>"; };
 		396BD5C12F44B19300896CD7 /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
+		396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -129,6 +131,7 @@
 		396BD53B2F3E5CD500896CD7 = {
 			isa = PBXGroup;
 			children = (
+				396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */,
 				396BD5462F3E5CD500896CD7 /* MercadoBitcoin */,
 				396BD55D2F3E5CD600896CD7 /* MercadoBitcoinTests */,
 				396BD5672F3E5CD600896CD7 /* MercadoBitcoinUITests */,
@@ -410,6 +413,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				396BD5C82F44BB0D00896CD7 /* Secrets.xcconfig in Resources */,
 				396BD5542F3E5CD600896CD7 /* LaunchScreen.storyboard in Resources */,
 				396BD5A32F3FCB0400896CD7 /* Localizable.strings in Resources */,
 				396BD5512F3E5CD600896CD7 /* Assets.xcassets in Resources */,
@@ -514,6 +518,7 @@
 /* Begin XCBuildConfiguration section */
 		396BD56C2F3E5CD600896CD7 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -575,6 +580,7 @@
 		};
 		396BD56D2F3E5CD600896CD7 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
