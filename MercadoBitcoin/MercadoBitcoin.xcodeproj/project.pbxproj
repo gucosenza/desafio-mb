@@ -131,7 +131,6 @@
 		396BD53B2F3E5CD500896CD7 = {
 			isa = PBXGroup;
 			children = (
-				396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */,
 				396BD5462F3E5CD500896CD7 /* MercadoBitcoin */,
 				396BD55D2F3E5CD600896CD7 /* MercadoBitcoinTests */,
 				396BD5672F3E5CD600896CD7 /* MercadoBitcoinUITests */,
@@ -152,6 +151,7 @@
 		396BD5462F3E5CD500896CD7 /* MercadoBitcoin */ = {
 			isa = PBXGroup;
 			children = (
+				396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */,
 				396BD5C02F44B18400896CD7 /* ErrorView */,
 				396BD5A42F3FCB1800896CD7 /* Generated */,
 				396BD59B2F3FA81200896CD7 /* Coordinators */,
