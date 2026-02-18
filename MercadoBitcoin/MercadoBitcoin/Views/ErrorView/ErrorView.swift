@@ -8,7 +8,6 @@
 import UIKit
 
 final class ErrorView: UIView {
-
     // MARK: - UI
 
     private let containerView: UIStackView = {
@@ -71,13 +70,13 @@ extension ErrorView: CodeView {
         backgroundColor = .systemBackground
         retryButton.addTarget(self, action: #selector(didTapRetry), for: .touchUpInside)
     }
-    
+
     func buildViewHierarchy() {
         addSubview(containerView)
         containerView.addArrangedSubview(messageLabel)
         containerView.addArrangedSubview(retryButton)
     }
-    
+
     func setupConstraints() {
         NSLayoutConstraint.activate([
             containerView.centerYAnchor.constraint(equalTo: centerYAnchor),
@@ -85,7 +84,6 @@ extension ErrorView: CodeView {
             containerView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -24)
         ])
     }
-    
+
     func configureAccessibility() { }
-    
 }

@@ -8,13 +8,15 @@
 import Foundation
 
 internal protocol HomeServiceProtocol {
-    func fetchExchangeList(start: Int, limit: Int, completion: @escaping (Result<ExchangeListResponse, NetworkError>) -> Void)
+    func fetchExchangeList(
+        start: Int,
+        limit: Int,
+        completion: @escaping (Result<ExchangeListResponse, NetworkError>) -> Void)
     func fetchExchangeDetails(ids: [Int], completion: @escaping (Result<[ExchangeDetail], NetworkError>) -> Void)
     func fetchExchangeAssets(id: Int, completion: @escaping (Result<ExchangeAssetsResponse, NetworkError>) -> Void)
 }
 
 class HomeService: HomeServiceProtocol {
-    
     private let networkService: RequestProvider
 
     init(networkService: RequestProvider = NetworkRequest()) {
@@ -29,7 +31,6 @@ class HomeService: HomeServiceProtocol {
         networkService.make(
             request: HomeRouter.exchangeList(start: start, limit: limit)
         ) { result in
-            
             switch result {
             case .success(let data):
                 do {
@@ -48,7 +49,6 @@ class HomeService: HomeServiceProtocol {
         }
     }
 
-
     func fetchExchangeDetails(
         ids: [Int],
         completion: @escaping (Result<[ExchangeDetail], NetworkError>) -> Void
@@ -61,7 +61,6 @@ class HomeService: HomeServiceProtocol {
         networkService.make(
             request: HomeRouter.exchangeDetails(ids: ids)
         ) { result in
-            
             switch result {
             case .success(let data):
                 do {
@@ -83,7 +82,6 @@ class HomeService: HomeServiceProtocol {
         }
     }
 
-
     func fetchExchangeAssets(
         id: Int,
         completion: @escaping (Result<ExchangeAssetsResponse, NetworkError>) -> Void
@@ -91,7 +89,6 @@ class HomeService: HomeServiceProtocol {
         networkService.make(
             request: HomeRouter.exchangeAssets(id: id)
         ) { result in
-            
             switch result {
             case .success(let data):
                 do {
@@ -109,5 +106,4 @@ class HomeService: HomeServiceProtocol {
             }
         }
     }
-
 }

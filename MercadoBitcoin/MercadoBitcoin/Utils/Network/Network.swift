@@ -14,29 +14,43 @@ public protocol RequestProvider {
 }
 
 public class NetworkRequest: RequestProvider {
-    public func make(request: RouterProtocol, completion: @escaping (NetworkResult<Data>) -> Void) {
+    public func make(
+        request: RouterProtocol,
+        completion: @escaping (NetworkResult<Data>) -> Void
+    ) {
         if validateConnection() != nil {
             completion(.failure(.noInternetConnection))
             return
         }
 
-        guard var components = URLComponents(string: request.endpoint) else {
+        guard let url = buildURL(from: request) else {
             completion(.failure(.invalidURL))
             return
         }
 
-        // MARK: - Query Params
+        let urlRequest = buildURLRequest(from: request, url: url)
+
+        execute(urlRequest, completion: completion)
+    }
+
+    private func buildURL(from request: RouterProtocol) -> URL? {
+        guard var components = URLComponents(string: request.endpoint) else {
+            return nil
+        }
+
         if let queryString = request.queryString {
             components.queryItems = queryString.flatMap { key, value in
                 buildQueryItems(key: key, value: value)
             }
         }
 
-        guard let url = components.url else {
-            completion(.failure(.invalidQueryParamsURL))
-            return
-        }
+        return components.url
+    }
 
+    private func buildURLRequest(
+        from request: RouterProtocol,
+        url: URL
+    ) -> URLRequest {
         var urlRequest = URLRequest(
             url: url,
             timeoutInterval: request.timeoutInterval ?? 10.0
@@ -49,19 +63,16 @@ public class NetworkRequest: RequestProvider {
             urlRequest.setValue($0.value, forHTTPHeaderField: $0.key)
         }
 
-        let task = URLSession.shared.dataTask(with: urlRequest) { data, response, error in
-            if let urlError = error as? URLError {
-                switch urlError.code {
-                case .notConnectedToInternet,
-                     .networkConnectionLost,
-                     .cannotFindHost,
-                     .cannotConnectToHost:
-                    completion(.failure(.noInternetConnection))
-                case .timedOut:
-                    completion(.failure(.genericError))
-                default:
-                    completion(.failure(.genericError))
-                }
+        return urlRequest
+    }
+
+    private func execute(
+        _ request: URLRequest,
+        completion: @escaping (NetworkResult<Data>) -> Void
+    ) {
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            if let networkError = self.mapURLError(error) {
+                completion(.failure(networkError))
                 return
             }
 
@@ -75,14 +86,38 @@ public class NetworkRequest: RequestProvider {
                 return
             }
 
-            if (200...299).contains(httpResponse.statusCode) {
-                completion(.success(data))
-            } else {
-                completion(.failure(.httpError(errorCode: httpResponse.statusCode)))
-            }
+            completion(self.mapHTTPResponse(httpResponse, data: data))
         }
+        .resume()
+    }
 
-        task.resume()
+    private func mapURLError(_ error: Error?) -> NetworkError? {
+        guard let urlError = error as? URLError else { return nil }
+
+        switch urlError.code {
+        case .notConnectedToInternet,
+             .networkConnectionLost,
+             .cannotFindHost,
+             .cannotConnectToHost:
+            return .noInternetConnection
+
+        case .timedOut:
+            return .genericError
+
+        default:
+            return .genericError
+        }
+    }
+
+    private func mapHTTPResponse(
+        _ response: HTTPURLResponse,
+        data: Data
+    ) -> NetworkResult<Data> {
+        if (200...299).contains(response.statusCode) {
+            return .success(data)
+        } else {
+            return .failure(.httpError(errorCode: response.statusCode))
+        }
     }
 
     private func buildQueryItems(key: String, value: Any) -> [URLQueryItem] {
@@ -108,9 +143,8 @@ public class NetworkRequest: RequestProvider {
             return []
         }
     }
-    
-    private func validateConnection() -> NetworkError? {
-        return NetworkMonitor.shared.isConnected ? nil : .noInternetConnection
-    }
 
+    private func validateConnection() -> NetworkError? {
+        NetworkMonitor.shared.isConnected ? nil : .noInternetConnection
+    }
 }

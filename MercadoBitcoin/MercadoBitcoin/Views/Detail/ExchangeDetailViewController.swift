@@ -61,7 +61,7 @@ class ExchangeDetailViewController: UIViewController {
         label.numberOfLines = 0
         return label
     }()
-    
+
     private lazy var websiteStackView: UIStackView = {
         let stackView = UIStackView()
         stackView.translatesAutoresizingMaskIntoConstraints = false
@@ -161,7 +161,7 @@ class ExchangeDetailViewController: UIViewController {
             }
         }
 
-        viewModel.onError = { [weak self] error in
+        viewModel.onError = { [weak self] _ in
             DispatchQueue.main.async {
                 self?.updateEmptyState(MBLocalizable.Error.coins)
                 self?.updateTableViewHeight()
@@ -196,7 +196,7 @@ class ExchangeDetailViewController: UIViewController {
         dateLaunchedLabel.text = exchange.dateLaunched.toBrazilianDateText()
         loadLogo(from: exchange.logo)
     }
-    
+
     func createWebsiteStack(_ urls: [String]) {
         urls.forEach { url in
             let label = UILabel()
@@ -206,14 +206,14 @@ class ExchangeDetailViewController: UIViewController {
             label.numberOfLines = 0
             label.isUserInteractionEnabled = true
             label.text = url
-            
+
             let tapGesture = UITapGestureRecognizer(target: self, action: #selector(websiteTapped(_:)))
             label.addGestureRecognizer(tapGesture)
-            
+
             websiteStackView.addArrangedSubview(label)
         }
     }
-    
+
     @objc private func websiteTapped(_ gesture: UITapGestureRecognizer) {
         guard
             let label = gesture.view as? UILabel,
@@ -369,7 +369,7 @@ extension ExchangeDetailViewController: CodeView {
         logoImageView.isAccessibilityElement = false
         tableView.isAccessibilityElement = false
         loadingView.isAccessibilityElement = false
-        
+
         assetsTitleLabel.accessibilityTraits = .header
     }
 
