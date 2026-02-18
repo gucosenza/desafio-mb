@@ -22,19 +22,19 @@ struct ExchangeDetail: Codable {
     let logo: String?
     let countries: [String]
     let fiats: [String]
-    let urls: ExchangeURLs
+    let urls: ExchangeURLs?
     let tags: [ExchangeTag]
     let type: String?
-    let porStatus: Int
-    let porAuditStatus: Int
-    let walletSourceStatus: Int
+    let porStatus: Int?
+    let porAuditStatus: Int?
+    let walletSourceStatus: Int?
     let porSwitch: String?
     let alertType: Int?
     let alertLink: String?
-    let gifLogoTag: Int
+    let gifLogoTag: Int?
     let dateLaunched: String?
-    let isHidden: Int
-    let isRedistributable: Int
+    let isHidden: Int?
+    let isRedistributable: Int?
     let makerFee: Double?
     let takerFee: Double?
     let onRampDirectDeposit: String?

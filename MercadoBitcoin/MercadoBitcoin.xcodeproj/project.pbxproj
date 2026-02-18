@@ -11,7 +11,6 @@
 		396BD54A2F3E5CD500896CD7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5492F3E5CD500896CD7 /* SceneDelegate.swift */; };
 		396BD5512F3E5CD600896CD7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 396BD5502F3E5CD600896CD7 /* Assets.xcassets */; };
 		396BD5542F3E5CD600896CD7 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 396BD5522F3E5CD600896CD7 /* LaunchScreen.storyboard */; };
-		396BD55F2F3E5CD600896CD7 /* MercadoBitcoinTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD55E2F3E5CD600896CD7 /* MercadoBitcoinTests.swift */; };
 		396BD5692F3E5CD600896CD7 /* MercadoBitcoinUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5682F3E5CD600896CD7 /* MercadoBitcoinUITests.swift */; };
 		396BD56B2F3E5CD600896CD7 /* MercadoBitcoinUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD56A2F3E5CD600896CD7 /* MercadoBitcoinUITestsLaunchTests.swift */; };
 		396BD5782F3E879E00896CD7 /* Network.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5772F3E879E00896CD7 /* Network.swift */; };
@@ -42,6 +41,26 @@
 		396BD5BF2F449EDC00896CD7 /* NetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5BE2F449EDC00896CD7 /* NetworkError.swift */; };
 		396BD5C22F44B19300896CD7 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BD5C12F44B19300896CD7 /* ErrorView.swift */; };
 		396BD5C82F44BB0D00896CD7 /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */; };
+		39FB0FDA2F44F022009E304E /* HomeRouterTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FD92F44F022009E304E /* HomeRouterTestCase.swift */; };
+		39FB0FDC2F44F143009E304E /* CoordinatorTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FDB2F44F143009E304E /* CoordinatorTestCase.swift */; };
+		39FB0FDE2F44F37A009E304E /* AssetTableViewCellTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FDD2F44F37A009E304E /* AssetTableViewCellTestCase.swift */; };
+		39FB0FE02F452369009E304E /* HomeViewModelTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FDF2F452369009E304E /* HomeViewModelTestCase.swift */; };
+		39FB0FE32F452481009E304E /* ExchangeDetailDummy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FE22F452481009E304E /* ExchangeDetailDummy.swift */; };
+		39FB0FE52F453331009E304E /* ExchangeTableViewCellTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FE42F453331009E304E /* ExchangeTableViewCellTestCase.swift */; };
+		39FB0FE72F4533EB009E304E /* ExchangeDetailViewModelTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FE62F4533EB009E304E /* ExchangeDetailViewModelTestCase.swift */; };
+		39FB0FE92F453609009E304E /* ExchangeAssetsResponseDummy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FE82F453609009E304E /* ExchangeAssetsResponseDummy.swift */; };
+		39FB0FEB2F4538A1009E304E /* StatusDummy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FEA2F4538A1009E304E /* StatusDummy.swift */; };
+		39FB0FED2F453D88009E304E /* ExchangeDetailViewControllerTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FEC2F453D88009E304E /* ExchangeDetailViewControllerTestCase.swift */; };
+		39FB0FEF2F4545FC009E304E /* HomeViewControllerTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FEE2F4545FC009E304E /* HomeViewControllerTestCase.swift */; };
+		39FB0FF12F4546B6009E304E /* HomeServiceTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FF02F4546B6009E304E /* HomeServiceTestCase.swift */; };
+		39FB0FF42F454A15009E304E /* ExchangeListResponseDummy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FF32F454A15009E304E /* ExchangeListResponseDummy.swift */; };
+		39FB0FF62F454FE1009E304E /* ExchangeDetailResponseDummy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FF52F454FE1009E304E /* ExchangeDetailResponseDummy.swift */; };
+		39FB0FF82F455246009E304E /* ExchangeAssetDummy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FF72F455246009E304E /* ExchangeAssetDummy.swift */; };
+		39FB0FFB2F4553DB009E304E /* HomeServiceMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FFA2F4553DB009E304E /* HomeServiceMock.swift */; };
+		39FB0FFF2F455815009E304E /* ExchangeDetailViewModelMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB0FFE2F455815009E304E /* ExchangeDetailViewModelMock.swift */; };
+		39FB10012F4558D9009E304E /* HomeViewModelMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB10002F4558D9009E304E /* HomeViewModelMock.swift */; };
+		39FB10042F4558FF009E304E /* CoordinatorSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB10032F4558FF009E304E /* CoordinatorSpy.swift */; };
+		39FB10062F45596E009E304E /* RequestProviderMock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FB10052F45596E009E304E /* RequestProviderMock.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,7 +88,6 @@
 		396BD5532F3E5CD600896CD7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		396BD5552F3E5CD600896CD7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		396BD55A2F3E5CD600896CD7 /* MercadoBitcoinTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MercadoBitcoinTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		396BD55E2F3E5CD600896CD7 /* MercadoBitcoinTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercadoBitcoinTests.swift; sourceTree = "<group>"; };
 		396BD5642F3E5CD600896CD7 /* MercadoBitcoinUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MercadoBitcoinUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		396BD5682F3E5CD600896CD7 /* MercadoBitcoinUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercadoBitcoinUITests.swift; sourceTree = "<group>"; };
 		396BD56A2F3E5CD600896CD7 /* MercadoBitcoinUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercadoBitcoinUITestsLaunchTests.swift; sourceTree = "<group>"; };
@@ -101,6 +119,27 @@
 		396BD5BE2F449EDC00896CD7 /* NetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkError.swift; sourceTree = "<group>"; };
 		396BD5C12F44B19300896CD7 /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
 		396BD5C72F44BB0D00896CD7 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+		39FB0FD82F44EF94009E304E /* MercadoBitcoin.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = MercadoBitcoin.xctestplan; sourceTree = "<group>"; };
+		39FB0FD92F44F022009E304E /* HomeRouterTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRouterTestCase.swift; sourceTree = "<group>"; };
+		39FB0FDB2F44F143009E304E /* CoordinatorTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoordinatorTestCase.swift; sourceTree = "<group>"; };
+		39FB0FDD2F44F37A009E304E /* AssetTableViewCellTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetTableViewCellTestCase.swift; sourceTree = "<group>"; };
+		39FB0FDF2F452369009E304E /* HomeViewModelTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModelTestCase.swift; sourceTree = "<group>"; };
+		39FB0FE22F452481009E304E /* ExchangeDetailDummy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeDetailDummy.swift; sourceTree = "<group>"; };
+		39FB0FE42F453331009E304E /* ExchangeTableViewCellTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeTableViewCellTestCase.swift; sourceTree = "<group>"; };
+		39FB0FE62F4533EB009E304E /* ExchangeDetailViewModelTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeDetailViewModelTestCase.swift; sourceTree = "<group>"; };
+		39FB0FE82F453609009E304E /* ExchangeAssetsResponseDummy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeAssetsResponseDummy.swift; sourceTree = "<group>"; };
+		39FB0FEA2F4538A1009E304E /* StatusDummy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusDummy.swift; sourceTree = "<group>"; };
+		39FB0FEC2F453D88009E304E /* ExchangeDetailViewControllerTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeDetailViewControllerTestCase.swift; sourceTree = "<group>"; };
+		39FB0FEE2F4545FC009E304E /* HomeViewControllerTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewControllerTestCase.swift; sourceTree = "<group>"; };
+		39FB0FF02F4546B6009E304E /* HomeServiceTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeServiceTestCase.swift; sourceTree = "<group>"; };
+		39FB0FF32F454A15009E304E /* ExchangeListResponseDummy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeListResponseDummy.swift; sourceTree = "<group>"; };
+		39FB0FF52F454FE1009E304E /* ExchangeDetailResponseDummy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeDetailResponseDummy.swift; sourceTree = "<group>"; };
+		39FB0FF72F455246009E304E /* ExchangeAssetDummy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeAssetDummy.swift; sourceTree = "<group>"; };
+		39FB0FFA2F4553DB009E304E /* HomeServiceMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeServiceMock.swift; sourceTree = "<group>"; };
+		39FB0FFE2F455815009E304E /* ExchangeDetailViewModelMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeDetailViewModelMock.swift; sourceTree = "<group>"; };
+		39FB10002F4558D9009E304E /* HomeViewModelMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModelMock.swift; sourceTree = "<group>"; };
+		39FB10032F4558FF009E304E /* CoordinatorSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoordinatorSpy.swift; sourceTree = "<group>"; };
+		39FB10052F45596E009E304E /* RequestProviderMock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestProviderMock.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -131,6 +170,7 @@
 		396BD53B2F3E5CD500896CD7 = {
 			isa = PBXGroup;
 			children = (
+				39FB0FD82F44EF94009E304E /* MercadoBitcoin.xctestplan */,
 				396BD5462F3E5CD500896CD7 /* MercadoBitcoin */,
 				396BD55D2F3E5CD600896CD7 /* MercadoBitcoinTests */,
 				396BD5672F3E5CD600896CD7 /* MercadoBitcoinUITests */,
@@ -168,7 +208,16 @@
 		396BD55D2F3E5CD600896CD7 /* MercadoBitcoinTests */ = {
 			isa = PBXGroup;
 			children = (
-				396BD55E2F3E5CD600896CD7 /* MercadoBitcoinTests.swift */,
+				39FB0FE12F452460009E304E /* Utils */,
+				39FB0FD92F44F022009E304E /* HomeRouterTestCase.swift */,
+				39FB0FDB2F44F143009E304E /* CoordinatorTestCase.swift */,
+				39FB0FDD2F44F37A009E304E /* AssetTableViewCellTestCase.swift */,
+				39FB0FDF2F452369009E304E /* HomeViewModelTestCase.swift */,
+				39FB0FE42F453331009E304E /* ExchangeTableViewCellTestCase.swift */,
+				39FB0FE62F4533EB009E304E /* ExchangeDetailViewModelTestCase.swift */,
+				39FB0FEC2F453D88009E304E /* ExchangeDetailViewControllerTestCase.swift */,
+				39FB0FEE2F4545FC009E304E /* HomeViewControllerTestCase.swift */,
+				39FB0FF02F4546B6009E304E /* HomeServiceTestCase.swift */,
 			);
 			path = MercadoBitcoinTests;
 			sourceTree = "<group>";
@@ -315,6 +364,48 @@
 				396BD5C02F44B18400896CD7 /* ErrorView */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		39FB0FE12F452460009E304E /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				39FB10022F4558F4009E304E /* Spy */,
+				39FB0FF92F4553CD009E304E /* Mock */,
+				39FB0FF22F4549EF009E304E /* Dummy */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		39FB0FF22F4549EF009E304E /* Dummy */ = {
+			isa = PBXGroup;
+			children = (
+				39FB0FE22F452481009E304E /* ExchangeDetailDummy.swift */,
+				39FB0FE82F453609009E304E /* ExchangeAssetsResponseDummy.swift */,
+				39FB0FEA2F4538A1009E304E /* StatusDummy.swift */,
+				39FB0FF32F454A15009E304E /* ExchangeListResponseDummy.swift */,
+				39FB0FF52F454FE1009E304E /* ExchangeDetailResponseDummy.swift */,
+				39FB0FF72F455246009E304E /* ExchangeAssetDummy.swift */,
+			);
+			path = Dummy;
+			sourceTree = "<group>";
+		};
+		39FB0FF92F4553CD009E304E /* Mock */ = {
+			isa = PBXGroup;
+			children = (
+				39FB0FFA2F4553DB009E304E /* HomeServiceMock.swift */,
+				39FB0FFE2F455815009E304E /* ExchangeDetailViewModelMock.swift */,
+				39FB10002F4558D9009E304E /* HomeViewModelMock.swift */,
+				39FB10052F45596E009E304E /* RequestProviderMock.swift */,
+			);
+			path = Mock;
+			sourceTree = "<group>";
+		};
+		39FB10022F4558F4009E304E /* Spy */ = {
+			isa = PBXGroup;
+			children = (
+				39FB10032F4558FF009E304E /* CoordinatorSpy.swift */,
+			);
+			path = Spy;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -484,7 +575,26 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				396BD55F2F3E5CD600896CD7 /* MercadoBitcoinTests.swift in Sources */,
+				39FB0FDC2F44F143009E304E /* CoordinatorTestCase.swift in Sources */,
+				39FB0FF62F454FE1009E304E /* ExchangeDetailResponseDummy.swift in Sources */,
+				39FB0FF42F454A15009E304E /* ExchangeListResponseDummy.swift in Sources */,
+				39FB0FDA2F44F022009E304E /* HomeRouterTestCase.swift in Sources */,
+				39FB0FFB2F4553DB009E304E /* HomeServiceMock.swift in Sources */,
+				39FB0FF12F4546B6009E304E /* HomeServiceTestCase.swift in Sources */,
+				39FB0FED2F453D88009E304E /* ExchangeDetailViewControllerTestCase.swift in Sources */,
+				39FB0FEB2F4538A1009E304E /* StatusDummy.swift in Sources */,
+				39FB0FE32F452481009E304E /* ExchangeDetailDummy.swift in Sources */,
+				39FB0FDE2F44F37A009E304E /* AssetTableViewCellTestCase.swift in Sources */,
+				39FB0FE52F453331009E304E /* ExchangeTableViewCellTestCase.swift in Sources */,
+				39FB0FE02F452369009E304E /* HomeViewModelTestCase.swift in Sources */,
+				39FB0FF82F455246009E304E /* ExchangeAssetDummy.swift in Sources */,
+				39FB0FEF2F4545FC009E304E /* HomeViewControllerTestCase.swift in Sources */,
+				39FB10062F45596E009E304E /* RequestProviderMock.swift in Sources */,
+				39FB0FE72F4533EB009E304E /* ExchangeDetailViewModelTestCase.swift in Sources */,
+				39FB10012F4558D9009E304E /* HomeViewModelMock.swift in Sources */,
+				39FB0FE92F453609009E304E /* ExchangeAssetsResponseDummy.swift in Sources */,
+				39FB0FFF2F455815009E304E /* ExchangeDetailViewModelMock.swift in Sources */,
+				39FB10042F4558FF009E304E /* CoordinatorSpy.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

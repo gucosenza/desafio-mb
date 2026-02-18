@@ -1,0 +1,44 @@
+{
+  "configurations" : [
+    {
+      "id" : "B73B1D3C-F518-46EE-99E5-25EB2D5816CF",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : {
+      "targets" : [
+        {
+          "containerPath" : "container:MercadoBitcoin.xcodeproj",
+          "identifier" : "396BD5432F3E5CD500896CD7",
+          "name" : "MercadoBitcoin"
+        }
+      ]
+    },
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:MercadoBitcoin.xcodeproj",
+      "identifier" : "396BD5432F3E5CD500896CD7",
+      "name" : "MercadoBitcoin"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:MercadoBitcoin.xcodeproj",
+        "identifier" : "396BD5592F3E5CD600896CD7",
+        "name" : "MercadoBitcoinTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:MercadoBitcoin.xcodeproj",
+        "identifier" : "396BD5632F3E5CD600896CD7",
+        "name" : "MercadoBitcoinUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

@@ -9,7 +9,7 @@ import UIKit
 
 class AssetTableViewCell: UITableViewCell {
     // MARK: - UI Components
-    private let nameLabel: UILabel = {
+    internal let nameLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
         label.font = .systemFont(ofSize: 16, weight: .semibold)
@@ -17,7 +17,7 @@ class AssetTableViewCell: UITableViewCell {
         return label
     }()
 
-    private let priceLabel: UILabel = {
+    internal let priceLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
         label.font = .systemFont(ofSize: 14, weight: .medium)
@@ -26,7 +26,7 @@ class AssetTableViewCell: UITableViewCell {
         return label
     }()
 
-    private let containerView: UIView = {
+    internal let containerView: UIView = {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
         view.backgroundColor = .secondarySystemBackground

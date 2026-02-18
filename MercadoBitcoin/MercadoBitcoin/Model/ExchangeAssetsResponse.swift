@@ -15,9 +15,9 @@ struct ExchangeAssetsResponse: Codable {
 // MARK: - Asset principal
 
 struct ExchangeAsset: Codable {
-    let walletAddress: String
-    let balance: Double
-    let platform: Platform
+    let walletAddress: String?
+    let balance: Double?
+    let platform: Platform?
     let currency: Currency
 
     enum CodingKeys: String, CodingKey {

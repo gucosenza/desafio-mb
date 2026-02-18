@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol HomeServiceProtocol {
+internal protocol HomeServiceProtocol {
     func fetchExchangeList(start: Int, limit: Int, completion: @escaping (Result<ExchangeListResponse, NetworkError>) -> Void)
     func fetchExchangeDetails(ids: [Int], completion: @escaping (Result<[ExchangeDetail], NetworkError>) -> Void)
     func fetchExchangeAssets(id: Int, completion: @escaping (Result<ExchangeAssetsResponse, NetworkError>) -> Void)

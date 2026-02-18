@@ -183,8 +183,9 @@ class ExchangeDetailViewController: UIViewController {
             descriptionLabel.textColor = .secondaryLabel
         }
 
-        if !exchange.urls.website.isEmpty {
-            createWebsiteStack(exchange.urls.website)
+        if let urls = exchange.urls,
+           !urls.website.isEmpty {
+            createWebsiteStack(urls.website)
             websiteStackView.isHidden = false
         } else {
             websiteStackView.isHidden = true
