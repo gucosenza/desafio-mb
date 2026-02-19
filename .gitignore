@@ -62,3 +62,11 @@ fastlane/screenshots/**/*.png
 fastlane/test_output
 
 .DS_Store
+Secrets.xcconfig
+
+*.xcuserstate
+*.xcuserdata
+*.xcworkspace
+*.xcodeproj
+*.xcuserstate
+*.xcuserdata

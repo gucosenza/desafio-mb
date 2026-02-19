@@ -1,0 +1,91 @@
+name: MercadoBitcoin
+
+options:
+  bundleIdPrefix: com.gucosenza
+  deploymentTarget:
+    iOS: "14.0"
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "14.0"
+
+packages:
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    from: "1.12.0"
+
+targets:
+
+  # =========================
+  # APP TARGET
+  # =========================
+  MercadoBitcoin:
+    type: application
+    platform: iOS
+    supportedDestinations: [iOS]
+
+    sources:
+      - path: MercadoBitcoin
+
+    resources:
+      - path: MercadoBitcoin/Assets.xcassets
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(bundleIdPrefix).mercadobitcoin
+        INFOPLIST_FILE: MercadoBitcoin/Info.plist
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Automatic
+
+    scheme:
+      gatherCoverageData: true
+      coverageTargets:
+        - MercadoBitcoin
+      testTargets:
+        - MercadoBitcoinTests
+
+  # =========================
+  # UNIT TESTS
+  # =========================
+  MercadoBitcoinTests:
+    type: bundle.unit-test
+    platform: iOS
+    supportedDestinations: [iOS]
+
+    sources:
+      - path: MercadoBitcoinTests
+
+    dependencies:
+      - target: MercadoBitcoin
+      - package: SnapshotTesting
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(bundleIdPrefix).mercadobitcoin.tests
+        INFOPLIST_FILE: MercadoBitcoin/Info.plist
+        CODE_SIGN_STYLE: Automatic
+
+  # =========================
+  # UI TESTS
+  # =========================
+  MercadoBitcoinUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    supportedDestinations: [iOS]
+
+    sources:
+      - path: MercadoBitcoinUITests
+
+    dependencies:
+      - target: MercadoBitcoin
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(bundleIdPrefix).mercadobitcoin.uitests
+        INFOPLIST_FILE: MercadoBitcoin/Info.plist
+        CODE_SIGN_STYLE: Automatic
