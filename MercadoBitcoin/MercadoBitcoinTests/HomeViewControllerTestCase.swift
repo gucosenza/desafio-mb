@@ -8,7 +8,7 @@
 import XCTest
 @testable import MercadoBitcoin
 
-final class HomeViewControllerTests: XCTestCase {
+final class HomeViewControllerTestCase: XCTestCase {
 
     var sut: HomeViewController!
     var viewModel: HomeViewModelMock!

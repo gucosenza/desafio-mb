@@ -8,7 +8,7 @@
 import XCTest
 @testable import MercadoBitcoin
 
-final class HomeServiceTests: XCTestCase {
+final class HomeServiceTestCase: XCTestCase {
 
     var sut: HomeService!
     var networkMock: RequestProviderMock!

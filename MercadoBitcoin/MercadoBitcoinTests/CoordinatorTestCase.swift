@@ -8,7 +8,7 @@
 import XCTest
 @testable import MercadoBitcoin
 
-final class AppCoordinatorTests: XCTestCase {
+final class AppCoordinatorTestCase: XCTestCase {
 
     private var navigationController: UINavigationController!
     private var coordinator: AppCoordinator!

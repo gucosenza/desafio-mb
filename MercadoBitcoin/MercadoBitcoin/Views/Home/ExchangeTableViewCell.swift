@@ -52,8 +52,21 @@ class ExchangeTableViewCell: UITableViewCell {
         return view
     }()
 
+    private let imageLoader: ImageLoaderProtocol
+
     // MARK: - Initialization
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
+        self.imageLoader = ImageLoader()
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        setupViews()
+    }
+
+    init(
+        style: UITableViewCell.CellStyle,
+        reuseIdentifier: String?,
+        imageLoader: ImageLoaderProtocol = ImageLoader()
+    ) {
+        self.imageLoader = imageLoader
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         setupViews()
     }
@@ -67,35 +80,17 @@ class ExchangeTableViewCell: UITableViewCell {
         nameLabel.text = exchange.name
         volumeLabel.text = exchange.spotVolumeUsd.toUSDVolumeText()
         dateLaunchedLabel.text = exchange.dateLaunched.toBrazilianDateText()
-        loadLogo(from: exchange.logo)
-    }
 
-    // MARK: - Helper Methods
-    private func loadLogo(from urlString: String?) {
-        guard let urlString,
-              let url = URL(string: urlString) else {
-            logoImageView.image = UIImage(systemName: "photo")
-            logoImageView.tintColor = .secondaryLabel
-            return
-        }
+        logoImageView.image = UIImage(systemName: "photo")
+        logoImageView.tintColor = .secondaryLabel
 
-        logoImageView.image = nil
-
-        URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
-            guard let self,
-                  let data,
-                  let image = UIImage(data: data) else {
-                DispatchQueue.main.async {
-                    self?.logoImageView.image = UIImage(systemName: "photo")
-                    self?.logoImageView.tintColor = .secondaryLabel
-                }
-                return
-            }
-
+        imageLoader.loadImage(from: exchange.logo) { [weak self] image in
             DispatchQueue.main.async {
-                self.logoImageView.image = image
+                if let image {
+                    self?.logoImageView.image = image
+                }
             }
-        }.resume()
+        }
     }
 
     // MARK: - Reuse

@@ -8,7 +8,7 @@
 import XCTest
 @testable import MercadoBitcoin
 
-final class ExchangeDetailViewControllerTests: XCTestCase {
+final class ExchangeDetailViewControllerTestCase: XCTestCase {
 
     private var sut: ExchangeDetailViewController!
     private var viewModelMock: ExchangeDetailViewModelMock!
@@ -75,7 +75,7 @@ final class ExchangeDetailViewControllerTests: XCTestCase {
     }
 }
 
-private extension ExchangeDetailViewControllerTests {
+private extension ExchangeDetailViewControllerTestCase {
 
     func findTableView(in view: UIView) -> UITableView {
         return view.subviews

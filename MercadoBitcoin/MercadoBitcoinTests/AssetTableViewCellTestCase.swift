@@ -8,7 +8,7 @@
 import XCTest
 @testable import MercadoBitcoin
 
-final class AssetTableViewCellTests: XCTestCase {
+final class AssetTableViewCellTestCase: XCTestCase {
 
     private var cell: AssetTableViewCell!
 

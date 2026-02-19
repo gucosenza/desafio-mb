@@ -126,10 +126,15 @@ class ExchangeDetailViewController: UIViewController {
     }()
 
     private var loadingView = LoadingView(.detail)
+    private let imageLoader: ImageLoaderProtocol
 
     // MARK: - Initialization
-    init(viewModel: ExchangeDetailViewModelProtocol) {
+    init(
+        viewModel: ExchangeDetailViewModelProtocol,
+        imageLoader: ImageLoaderProtocol = ImageLoader()
+    ) {
         self.viewModel = viewModel
+        self.imageLoader = imageLoader
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -194,7 +199,17 @@ class ExchangeDetailViewController: UIViewController {
         makerFeeLabel.text = exchange.makerFee.toMakerFeeText()
         takerFeeLabel.text = exchange.takerFee.toTakerFeeText()
         dateLaunchedLabel.text = exchange.dateLaunched.toBrazilianDateText()
-        loadLogo(from: exchange.logo)
+
+        logoImageView.image = UIImage(systemName: "photo")
+        logoImageView.tintColor = .secondaryLabel
+
+        imageLoader.loadImage(from: exchange.logo) { [weak self] image in
+            DispatchQueue.main.async {
+                if let image {
+                    self?.logoImageView.image = image
+                }
+            }
+        }
     }
 
     func createWebsiteStack(_ urls: [String]) {
@@ -222,33 +237,6 @@ class ExchangeDetailViewController: UIViewController {
         else { return }
 
         UIApplication.shared.open(url)
-    }
-
-    private func loadLogo(from urlString: String?) {
-        guard let urlString,
-              let url = URL(string: urlString)
-        else {
-            logoImageView.image = UIImage(systemName: "photo")
-            logoImageView.tintColor = .secondaryLabel
-            return
-        }
-
-        URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
-            guard let self,
-                  let data,
-                  let image = UIImage(data: data)
-            else {
-                DispatchQueue.main.async {
-                    self?.logoImageView.image = UIImage(systemName: "photo")
-                    self?.logoImageView.tintColor = .secondaryLabel
-                }
-                return
-            }
-
-            DispatchQueue.main.async {
-                self.logoImageView.image = image
-            }
-        }.resume()
     }
 
     private func updateTableViewHeight() {

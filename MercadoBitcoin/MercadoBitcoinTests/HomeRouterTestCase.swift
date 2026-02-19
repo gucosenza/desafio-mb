@@ -8,7 +8,7 @@
 import XCTest
 @testable import MercadoBitcoin
 
-final class HomeRouterTests: XCTestCase {
+final class HomeRouterTestCase: XCTestCase {
 
     // MARK: - Exchange List
 
