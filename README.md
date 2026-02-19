@@ -1,6 +1,8 @@
 # 📱 Desafio MB
 
-Projeto iOS desenvolvido utilizando:
+Projeto iOS baseado nas especificações encontradas no [querosemb](https://github.com/mb-desafio/querosermb).
+
+Desenvolvido utilizando:
 
 -   ✅ Swift
 -   ✅ UIKit
